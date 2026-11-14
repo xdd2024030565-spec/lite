@@ -6,183 +6,252 @@
 <title>阅读器 · 兼容版</title>
 <style type="text/css">
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#ffffff;color:#111111;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65}
-body.theme-dark{background:#0f0f0f;color:#e6e6e6}
-a{color:#0055cc;text-decoration:none}
-body.theme-dark a{color:#7db2ff}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
-.top{padding:14px 0;border-bottom:2px solid #111111}
-body.theme-dark .top{border-color:#e6e6e6}
-.site{font-size:1.3em;font-weight:bold}
-.tag{font-size:.75em;color:#888;margin-left:8px}
-.bar{padding:12px 0 4px;border-bottom:1px solid #eeeeee}
-body.theme-dark .bar{border-color:#2e2e2e}
-.btn{display:inline-block;padding:10px 16px;font-size:1em;border:1px solid #999999;border-radius:6px;background:#f2f2f2;color:#111111;cursor:pointer;margin:0 8px 8px 0;line-height:1.2}
-body.theme-dark .btn{background:#232323;color:#e6e6e6;border-color:#666666}
-.btn.primary{background:#0066cc;border-color:#0066cc;color:#ffffff}
-input[type=text],input[type=file],select,textarea{display:block;width:100%;box-sizing:border-box;-webkit-box-sizing:border-box;padding:11px 12px;font-size:1em;border:1px solid #999999;border-radius:6px;background:#ffffff;color:#111111;margin:0 0 8px}
-body.theme-dark input[type=text],body.theme-dark select,body.theme-dark textarea{background:#1b1b1b;color:#e6e6e6;border-color:#666666}
-textarea{height:130px;font-family:inherit;font-size:.95em}
-.box{border:1px solid #bbbbbb;border-radius:8px;padding:12px;margin:12px 0;background:#fafafa;display:none}
-body.theme-dark .box{background:#161616;border-color:#444444}
-.box-title{font-weight:bold;margin-bottom:8px}
+body{margin:0;background:#fbfaf7;color:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.theme-dark{background:#0e0e10;color:#e8e8ea}
+a{color:#0071e3;text-decoration:none}
+body.theme-dark a{color:#6fb0ff}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.top{padding:18px 0 8px}
+.site{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:rgba(0,0,0,.06);color:#8a8a8e;font-size:11px;vertical-align:2px}
+body.theme-dark .tag{background:rgba(255,255,255,.1);color:#9a9aa0}
+.mini{font-size:12px;color:#8a8a8e;line-height:1.6}
+/* ===== 书架 ===== */
+.lib-head{padding:18px 0 16px}
+.lib-hrow{display:table;width:100%}
+.lib-h1{display:table-cell;margin:0;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.02em;vertical-align:middle}
+.lib-hbtn{display:table-cell;width:auto;text-align:right;vertical-align:middle}
+.lib-icon{height:32px;padding:0 13px;border:1px solid rgba(0,0,0,.08);border-color:var(--rd-line,rgba(0,0,0,.08));border-radius:16px;background:#ffffff;background:var(--rd-card,#ffffff);color:#6a6a70;color:var(--rd-sub,#6a6a70);font-size:12.5px;line-height:30px;cursor:pointer;vertical-align:top;-webkit-appearance:none}
+.lib-icon:active{background:rgba(0,0,0,.05)}
+.lib-sub{margin-top:7px;font-size:12.5px;color:#8a8a8e;color:var(--rd-sub,#8a8a8e)}
+.lib-tools{display:table;width:100%;table-layout:fixed;background:#ffffff;background:var(--rd-card,#ffffff);border:1px solid rgba(0,0,0,.07);border-color:var(--rd-line,rgba(0,0,0,.07));border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.tool{display:table-cell;width:25%;padding:13px 0 12px;border:0;border-left:1px solid rgba(0,0,0,.06);border-left-color:var(--rd-line,rgba(0,0,0,.06));background:transparent;color:#3a3a3c;font-size:13px;line-height:1.25;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tool:first-child{border-left:0}
+.tool:active{background:rgba(0,0,0,.05)}
+body.theme-dark .tool{color:#d0d0d4}
+.lib-filter{margin:16px 0 2px}
+.lib-search{position:relative;height:42px;background:#ffffff;background:var(--rd-card,#ffffff);border:1px solid rgba(0,0,0,.08);border-color:var(--rd-line,rgba(0,0,0,.08));border-radius:12px}
+.lib-search input[type="text"]{display:block;width:100%;height:40px;box-sizing:border-box;-webkit-box-sizing:border-box;margin:0;padding:0 42px 0 38px;border:0;border-radius:12px;background:transparent;color:inherit;font-size:14px;line-height:40px;outline:none;-webkit-appearance:none}
+.lib-search .mag{position:absolute;left:14px;top:13px;width:12px;height:12px;border:2px solid #9a9aa0;border-radius:50%}
+.lib-search .mag:after{content:'';position:absolute;left:8px;top:8px;width:7px;height:2px;background:#9a9aa0;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.qclear{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:0;border:0;border-radius:14px;background:rgba(0,0,0,.06);color:#8a8a8e;font-size:11px;line-height:28px;cursor:pointer;display:none}
+.lib-search.hasq .qclear{display:block}
+.chips{margin-top:10px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:1px 0 3px}
+.chip{display:inline-block;margin:0 8px 0 0;padding:7px 13px;border:1px solid rgba(0,0,0,.08);border-color:var(--rd-line,rgba(0,0,0,.08));border-radius:99px;background:transparent;color:#5a5a5f;font-size:13px;line-height:1.25;white-space:nowrap;cursor:pointer}
+body.theme-dark .chip{color:#c0c0c6}
+.chip .n{margin-left:4px;font-size:11px;opacity:.55}
+.chip.on{background:#0071e3;background:var(--rd-accent,#0071e3);border-color:transparent;color:#ffffff}
+.chip.on .n{opacity:.85}
+.lib-list{margin:4px 0 0}
+.book{display:table;width:100%;table-layout:fixed;margin:12px 0;background:#ffffff;background:var(--rd-card,#ffffff);border:1px solid rgba(0,0,0,.07);border-color:var(--rd-line,rgba(0,0,0,.07));border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);cursor:pointer}
+.book:active{background:rgba(0,0,0,.03)}
+.bcover{display:table-cell;width:78px;padding:14px 0 14px 14px;vertical-align:top}
+.bc{width:54px;height:72px;overflow:hidden;border-radius:8px;font-size:22px;font-weight:600;line-height:72px;text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.bmain{display:table-cell;padding:14px 4px 12px 12px;vertical-align:top}
+.bt{display:-webkit-box;overflow:hidden;font-size:16px;font-weight:600;line-height:1.35;color:#1b1b1b;color:var(--rd-fg,#1b1b1b);word-break:break-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bmeta{margin-top:4px;font-size:12px;color:#8a8a8e;color:var(--rd-sub,#8a8a8e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bprog{display:table;width:100%;margin-top:9px}
+.bpb{display:table-cell;padding-right:8px;vertical-align:middle}
+.bpb .tr{height:4px;overflow:hidden;border-radius:2px;background:rgba(0,0,0,.09)}
+.bpb .fl{height:4px;border-radius:2px;background:#0071e3;background:var(--rd-accent,#0071e3)}
+.bpct{display:table-cell;width:44px;font-size:11px;text-align:right;vertical-align:middle;color:#8a8a8e;color:var(--rd-sub,#8a8a8e);white-space:nowrap}
+.bmore{display:table-cell;width:42px;vertical-align:middle;text-align:center}
+.more{width:38px;height:38px;padding:0;border:0;border-radius:19px;background:transparent;color:#9a9aa0;font-size:20px;line-height:36px;cursor:pointer}
+.more:active{background:rgba(0,0,0,.06)}
+/* ===== 空状态 / 弹层 ===== */
+.empty{padding:54px 18px;text-align:center;color:#8a8a8e}
+.empty .eico{width:58px;height:58px;margin:0 auto;border:1px dashed rgba(0,0,0,.16);border-color:var(--rd-line,rgba(0,0,0,.16));border-radius:29px;color:#b0b0b6;font-size:22px;line-height:56px;text-align:center;opacity:.9}
+.empty .et{margin-top:12px;font-size:15px;color:#3a3a3c;color:var(--rd-fg,#3a3a3c)}
+.empty .es{margin-top:5px;font-size:12.5px;line-height:1.6}
+.sh-mask{position:fixed;left:0;top:0;right:0;bottom:0;z-index:90;background:rgba(0,0,0,.36);opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility .2s ease-out;-webkit-transition:opacity .2s ease-out,visibility .2s ease-out}
+.sh-mask.show{opacity:1;visibility:visible}
+.sh{position:fixed;left:8px;right:8px;bottom:8px;max-width:420px;margin:0 auto;z-index:91;padding:6px;border-radius:16px;background:#ffffff;background:var(--rd-panel,#ffffff);box-shadow:0 16px 48px rgba(0,0,0,.28);visibility:hidden;-webkit-transform:translateY(120%);transform:translateY(120%);transition:transform .24s ease-out,visibility .24s ease-out;-webkit-transition:-webkit-transform .24s ease-out,visibility .24s ease-out}
+.sh.show{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
+.sh-t{padding:10px 12px;font-size:11.5px;text-align:center;color:#8a8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-b{display:block;width:100%;padding:15px 10px;border:0;border-top:1px solid rgba(0,0,0,.07);background:transparent;color:#0071e3;color:var(--rd-accent,#0071e3);font-size:16px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh-b:active{background:rgba(0,0,0,.05)}
+.sh-b.danger{color:#e03030}
+.sh-b.cancel{margin-top:6px;border-top:0;border-radius:11px;background:rgba(0,0,0,.05);color:#3a3a3c}
+body.theme-dark .sh-b.cancel{color:#d0d0d4;background:rgba(255,255,255,.08)}
+/* ===== 导入 / 表单 / 旧页面控件 ===== */
+.bar{padding:10px 0 6px}
+.btn{display:inline-block;padding:9px 14px;margin:0 8px 8px 0;border:1px solid rgba(0,0,0,.14);border-radius:10px;background:#ffffff;background:var(--rd-card,#ffffff);color:inherit;font-size:14px;line-height:1.2;cursor:pointer;-webkit-appearance:none}
+.btn:active{background:rgba(0,0,0,.06)}
+.btn.primary{background:#0071e3;background:var(--rd-accent,#0071e3);border-color:transparent;color:#ffffff}
+.box{display:none;margin:14px 0;padding:14px;border:1px solid rgba(0,0,0,.08);border-color:var(--rd-line,rgba(0,0,0,.08));border-radius:14px;background:#ffffff;background:var(--rd-card,#ffffff)}
+.box-title{margin:2px 0 12px;font-size:15px;font-weight:600}
+input[type=text],input[type=file],select,textarea{display:block;width:100%;box-sizing:border-box;-webkit-box-sizing:border-box;margin:0 0 9px;padding:11px 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fbfbfc;background:var(--rd-input,#fbfbfc);color:inherit;font-size:15px;line-height:1.4;outline:none;-webkit-appearance:none}
+input[type=text]:focus,textarea:focus{border-color:#0071e3;border-color:var(--rd-accent,#0071e3)}
+textarea{height:132px;font-family:inherit;font-size:14.5px;line-height:1.55}
+body.theme-dark input[type=text],body.theme-dark input[type=file],body.theme-dark select,body.theme-dark textarea{border-color:rgba(255,255,255,.16)}
 .row{margin-top:6px}
-.doc{border-bottom:1px solid #dddddd;padding:12px 0}
-body.theme-dark .doc{border-color:#2e2e2e}
-.doc .t{display:block;font-size:1.12em;font-weight:bold;padding:2px 0;word-break:break-all}
-.doc .m{font-size:.82em;color:#888888;margin-top:2px;word-break:break-all}
-.msg{display:none;margin:8px 0;padding:10px 12px;border:1px solid #d9a300;border-radius:6px;background:#fff8e1;font-size:.92em}
-body.theme-dark .msg{background:#2a2410;border-color:#8a6d00}
-.empty{padding:40px 10px;text-align:center;color:#999999}
-.foot{margin:28px 0;padding-bottom:40px;text-align:center;font-size:.8em;color:#999999}
+.doc{padding:12px 2px;border-bottom:1px solid rgba(0,0,0,.07);border-color:var(--rd-line,rgba(0,0,0,.07))}
+.doc .t{display:block;padding:2px 0;font-size:16px;font-weight:600;line-height:1.4;word-break:break-all}
+.doc .m{margin-top:3px;font-size:12px;color:#8a8a8e;word-break:break-all}
+.msg{display:none;margin:10px 0;padding:10px 14px;border:0;border-radius:10px;background:#1b1b1e;color:#ffffff;font-size:12.5px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.18);word-break:break-word}
+body.theme-dark .msg{background:#e8e8ea;color:#111111}
+.foot{margin:26px 0 0;padding:16px 0 40px;border-top:1px solid rgba(0,0,0,.06);border-color:var(--rd-line,rgba(0,0,0,.06));font-size:11.5px;line-height:1.9;text-align:center;color:#9a9aa0}
 .pgbar{padding:10px 0;font-size:.95em}
-.pgbar .pinfo{color:#666666;margin-left:10px}
-body.theme-dark .pgbar .pinfo{color:#aaaaaa}
+.pgbar .pinfo{margin-left:10px;color:#666666}
 .pginput{display:inline-block;width:70px;margin:0 6px;padding:8px}
+.toclist a{display:block;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.07);color:#0071e3;word-break:break-all}
 .rd-content{font-size:18px;line-height:1.8}
-.toclist a{display:block;padding:8px 0;border-bottom:1px solid #eeeeee;color:#0055cc;word-break:break-all}
-body.theme-dark .toclist a{border-color:#2e2e2e;color:#7db2ff}
-.mini{font-size:.85em;color:#888888}
-/* ===================== 阅读视图 v3（按屏分页） ===================== */
-/* 主题底色（晚于 .theme-dark 定义，覆盖之） */
-body.rd-th-paper{--rd-bg:#fdfdfb;--rd-fg:#1b1b1b;background:#fdfdfb;color:#1b1b1b}
-body.rd-th-sepia{--rd-bg:#f4ecd8;--rd-fg:#43331f;background:#f4ecd8;color:#43331f}
-body.rd-th-green{--rd-bg:#dfeee1;--rd-fg:#20372a;background:#dfeee1;color:#20372a}
-body.rd-th-night{--rd-bg:#121212;--rd-fg:#c9c9c9;background:#0f0f0f;color:#c9c9c9}
-body.rd-th-black{--rd-bg:#000000;--rd-fg:#9a9a9a;background:#000000;color:#9a9a9a}
-/* 不支持 CSS 变量的老浏览器：先用纯色兜底，避免阅读层透明、主页面文字透出来压住正文 */
-.rd{background:#fdfdfb}
-body.rd-th-paper .rd{background:#fdfdfb}
+/* ===== 阅读主题（含老浏览器纯色兜底） ===== */
+body.rd-th-paper{--rd-bg:#fbfaf7;--rd-fg:#1b1b1b;--rd-card:#ffffff;--rd-panel:#ffffff;--rd-input:#fbfbfc;--rd-line:rgba(0,0,0,.07);--rd-sub:#8a8a8e;--rd-accent:#0071e3;--rd-bar:rgba(251,250,247,.97);--rd-soft:rgba(0,0,0,.04);--rd-hl:rgba(0,113,227,.07);background:#fbfaf7;color:#1b1b1b}
+body.rd-th-sepia{--rd-bg:#f4ecd8;--rd-fg:#43331f;--rd-card:#fbf4e3;--rd-panel:#fbf4e3;--rd-input:#f7efdc;--rd-line:rgba(67,51,31,.13);--rd-sub:#8a775c;--rd-accent:#9a6a2b;--rd-bar:rgba(244,236,216,.97);--rd-soft:rgba(67,51,31,.05);--rd-hl:rgba(154,106,43,.1);background:#f4ecd8;color:#43331f}
+body.rd-th-green{--rd-bg:#dfeee1;--rd-fg:#20372a;--rd-card:#edf7ee;--rd-panel:#edf7ee;--rd-input:#e7f2e9;--rd-line:rgba(32,55,42,.13);--rd-sub:#5f7a68;--rd-accent:#2f7a4f;--rd-bar:rgba(223,238,225,.97);--rd-soft:rgba(32,55,42,.05);--rd-hl:rgba(47,122,79,.1);background:#dfeee1;color:#20372a}
+body.rd-th-night{--rd-bg:#121214;--rd-fg:#c9c9cc;--rd-card:#1a1a1d;--rd-panel:#17171a;--rd-input:#1c1c1f;--rd-line:rgba(255,255,255,.1);--rd-sub:#8e8e94;--rd-accent:#4da3ff;--rd-bar:rgba(18,18,20,.97);--rd-soft:rgba(255,255,255,.06);--rd-hl:rgba(77,163,255,.12);background:#0f0f0f;color:#c9c9c9}
+body.rd-th-black{--rd-bg:#000000;--rd-fg:#9a9a9e;--rd-card:#0e0e10;--rd-panel:#0b0b0d;--rd-input:#101012;--rd-line:rgba(255,255,255,.08);--rd-sub:#77777d;--rd-accent:#6fb0ff;--rd-bar:rgba(0,0,0,.97);--rd-soft:rgba(255,255,255,.05);--rd-hl:rgba(111,176,255,.1);background:#000000;color:#9a9a9a}
+/* 老内核兜底：主色块 */
+.rd{background:#fbfaf7}
 body.rd-th-sepia .rd{background:#f4ecd8}
 body.rd-th-green .rd{background:#dfeee1}
-body.rd-th-night .rd{background:#0f0f0f}
+body.rd-th-night .rd{background:#121214}
 body.rd-th-black .rd{background:#000000}
-/* 阅读器标识显示开关（阅读设置 → 外观）：关掉后页内不再显示任何“阅读器”品牌标识 */
+body.rd-th-paper .rd-top,body.rd-th-paper .rd-foot{background:#fbfaf7}
+body.rd-th-sepia .rd-top,body.rd-th-sepia .rd-foot{background:#f4ecd8}
+body.rd-th-green .rd-top,body.rd-th-green .rd-foot{background:#dfeee1}
+body.rd-th-night .rd-top,body.rd-th-night .rd-foot{background:#121214}
+body.rd-th-black .rd-top,body.rd-th-black .rd-foot{background:#000000}
+body.rd-th-night .rd-toc,body.rd-th-night .rd-find,body.rd-th-night .rd-set,body.rd-th-night .sh{background:#17171a}
+body.rd-th-black .rd-toc,body.rd-th-black .rd-find,body.rd-th-black .rd-set,body.rd-th-black .sh{background:#0b0b0d}
+/* 阅读器标识显示开关 */
 body.rd-nomark .top,
 body.rd-nomark .foot,
 body.rd-nomark .rd-brand{display:none!important}
-.rd{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;z-index:60;
- background:var(--rd-bg,#fdfdfb);color:var(--rd-fg,#1b1b1b);-webkit-user-select:none;user-select:none}
-.rd-stage{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;z-index:1;
- -webkit-user-select:text;user-select:text;-webkit-tap-highlight-color:rgba(0,0,0,0)}
-.rd-clip{position:absolute;left:16px;top:12px;width:320px;height:400px;overflow:hidden;z-index:1}
-.rd-flow{position:absolute;left:0;top:0;width:320px;height:400px;overflow:visible;
- -webkit-transform:translateX(0px);transform:translateX(0px);-webkit-backface-visibility:hidden}
-.rd-flow p{margin:0 0 .7em;padding:0;text-indent:2em;text-align:justify;line-height:inherit;
- word-wrap:break-word;overflow-wrap:break-word;word-break:normal}
+/* ===== 阅读视图 ===== */
+.rd{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;overflow:hidden;background:#fbfaf7;background:var(--rd-bg,#fbfaf7);color:#1b1b1b;color:var(--rd-fg,#1b1b1b);-webkit-user-select:none;user-select:none}
+.rd-stage{position:absolute;left:0;right:0;top:0;bottom:0;z-index:1;overflow:hidden;-webkit-user-select:text;user-select:text;-webkit-tap-highlight-color:rgba(0,0,0,0);touch-action:pan-y}
+.rd-clip{position:absolute;left:16px;top:12px;width:320px;height:400px;z-index:1;overflow:hidden}
+.rd-flow{position:absolute;left:0;top:0;width:320px;height:400px;overflow:visible;-webkit-transform:translateX(0px);transform:translateX(0px);-webkit-backface-visibility:hidden}
+.rd-flow p{margin:0 0 .7em;padding:0;text-indent:2em;text-align:justify;line-height:inherit;word-wrap:break-word;overflow-wrap:break-word;word-break:normal}
 .rd-flow .rd-h{font-weight:bold;text-indent:0;margin-top:.1em}
 .rd-flow .rd-hh{font-size:1.08em}
 .rd-sltext{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;word-break:normal}
-/* 顶栏 */
-.rd-top{position:absolute;left:0;right:0;top:0;height:44px;line-height:44px;z-index:3;
- background:rgba(253,253,251,.96);border-bottom:1px solid rgba(0,0,0,.09);white-space:nowrap;overflow:hidden;
- visibility:hidden;transform:translateY(-100%);-webkit-transform:translateY(-100%);
- transition:transform .2s ease-out,visibility .2s ease-out;-webkit-transition:-webkit-transform .2s ease-out,visibility .2s ease-out}
-body.theme-dark .rd-top{background:rgba(18,18,18,.96);border-color:rgba(255,255,255,.12)}
-.rd-top.show{visibility:visible;transform:translateY(0);-webkit-transform:translateY(0)}
-.rd-tb{display:inline-block;padding:0 11px;height:44px;line-height:44px;background:transparent;border:none;
- color:inherit;font-size:14px;cursor:pointer;font-family:inherit;vertical-align:top;-webkit-tap-highlight-color:transparent}
-.rd-tb:active{background:rgba(0,0,0,.08)}
-.rd-tb.r{float:right}
-.rd-tt{display:inline-block;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- vertical-align:top;font-size:13px;opacity:.7;padding:0 4px}
-/* 底栏（默认藏在屏幕下缘，与顶栏同步弹出/收起） */
-.rd-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(253,253,251,.96);
- border-top:1px solid rgba(0,0,0,.09);padding-bottom:0;
- visibility:hidden;transform:translateY(100%);-webkit-transform:translateY(100%);
- transition:transform .2s ease-out,visibility .2s ease-out;-webkit-transition:-webkit-transform .2s ease-out,visibility .2s ease-out}
-body.theme-dark .rd-foot{background:rgba(18,18,18,.96);border-color:rgba(255,255,255,.12)}
-.rd-foot.show{visibility:visible;transform:translateY(0);-webkit-transform:translateY(0)}
-.rd-fi{display:table;width:100%;table-layout:fixed;height:51px}
-.rd-fc{display:table-cell;width:76px;vertical-align:middle;padding:0 10px}
-.rd-fc.r{text-align:right}
-.rd-fp{display:table-cell;vertical-align:middle;text-align:center;font-size:13px;opacity:.72;
- line-height:1.25}
-.rd-nav{display:inline-block;min-width:56px;height:42px;line-height:40px;font-size:20px;padding:0 6px;
- background:transparent;border:1px solid rgba(0,0,0,.18);border-radius:11px;color:inherit;cursor:pointer;
- font-family:inherit;vertical-align:middle;-webkit-tap-highlight-color:transparent}
-body.theme-dark .rd-nav{border-color:rgba(255,255,255,.22)}
+/* 顶栏：两行标题（书名 + 章名） */
+.rd-top{position:absolute;left:0;top:0;right:0;z-index:3;display:table;width:100%;height:54px;table-layout:fixed;background:rgba(251,250,247,.97);background:var(--rd-bar,rgba(251,250,247,.97));border-bottom:1px solid rgba(0,0,0,.07);border-bottom-color:var(--rd-line,rgba(0,0,0,.07));visibility:hidden;-webkit-transform:translateY(-100%);transform:translateY(-100%);transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
+.rd-top.show{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
+.rd-tc{display:table-cell;vertical-align:middle}
+.rd-tc.back{width:46px;padding-left:2px;text-align:center}
+.rd-tc.title{overflow:hidden;padding-right:2px}
+.rd-tc.acts{width:132px;padding-right:2px;text-align:right;white-space:nowrap}
+.rd-tc.acts.sm{width:100px}
+.rd-tb{display:inline-block;height:44px;padding:0 7px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:13px;line-height:44px;vertical-align:top;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-tb:active{background:rgba(0,0,0,.06)}
+.rd-back{width:42px;padding:0;color:#5a5a5f;color:var(--rd-sub,#5a5a5f);font-size:26px;line-height:42px}
+.rd-bk{overflow:hidden;font-size:10.5px;line-height:1.4;color:#8a8a8e;color:var(--rd-sub,#8a8a8e);white-space:nowrap;text-overflow:ellipsis}
+.rd-tt{display:block;max-width:none;overflow:hidden;padding:0;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;text-overflow:ellipsis;opacity:1}
+/* 底栏：悬浮卡片 */
+.rd-foot{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;overflow:hidden;border:1px solid rgba(0,0,0,.07);border-color:var(--rd-line,rgba(0,0,0,.07));border-radius:16px;background:rgba(251,250,247,.98);background:var(--rd-bar,rgba(251,250,247,.98));box-shadow:0 8px 28px rgba(0,0,0,.14);visibility:hidden;-webkit-transform:translateY(140%);transform:translateY(140%);transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
+.rd-foot.show{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
+.rd-slide{position:static;padding:14px 14px 0;border:0;background:transparent}
+.rd-slide input[type=range]{display:block;width:100%;height:22px;margin:0;padding:0;border:0;background:transparent;outline:none;-webkit-appearance:none}
+.rd-slide input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(0,0,0,.12)}
+.rd-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:#ffffff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+body.theme-dark .rd-slide input[type=range]::-webkit-slider-runnable-track{background:rgba(255,255,255,.2)}
+body.theme-dark .rd-slide input[type=range]::-webkit-slider-thumb{background:#e6e6ea;border-color:rgba(0,0,0,.4)}
+.rd-fnav{display:table;width:100%;height:54px;table-layout:fixed}
+.rd-fc{display:table-cell;width:64px;vertical-align:middle;text-align:center}
+.rd-fp{display:table-cell;vertical-align:middle;font-size:12.5px;line-height:1.35;text-align:center;opacity:.72}
+.rd-nav{width:52px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.05);background:var(--rd-soft,rgba(0,0,0,.05));color:inherit;font-size:22px;line-height:40px;vertical-align:middle;cursor:pointer}
 .rd-nav:active{background:rgba(0,0,0,.1)}
-.rd-nav[disabled]{opacity:.28}
-/* 页内进度滑杆：常驻底栏内（随底栏整体弹出/收起） */
-.rd-slide{position:static;left:auto;right:auto;bottom:auto;padding:10px 14px 0;
- background:transparent;border-top:none}
-body.theme-dark .rd-slide{background:transparent;border-color:transparent}
-.rd-slide input[type=range]{display:block;width:100%;margin:0;padding:0}
-.rd-foot .rd-fi{height:47px}
-/* 书内搜索面板（复用目录面板样式） */
-.rd-find{position:fixed;right:0;top:0;bottom:0;width:86%;max-width:420px;z-index:80;
- background:#ffffff;color:#111111;box-shadow:-3px 0 14px rgba(0,0,0,.22);overflow:hidden;
- visibility:hidden;transform:translateX(100%);-webkit-transform:translateX(100%);
- transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
-body.theme-dark .rd-find{background:#151515;color:#e6e6e6}
-.rd-find.show{visibility:visible;transform:translateX(0);-webkit-transform:translateX(0)}
-.rd-fcl{position:absolute;left:0;right:0;top:101px;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.rd-fi{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;cursor:pointer;line-height:1.5}
-body.theme-dark .rd-fi{border-color:rgba(255,255,255,.08)}
-.rd-fi:active{background:rgba(0,102,204,.12)}
-.rd-fi .hit{color:#e03030;font-weight:bold}
-.rd-fi .ch{font-size:.78em;opacity:.6;display:block;margin-top:2px}
-/* 亮度遮罩 */
-.rd-dim{position:fixed;left:0;top:0;right:0;bottom:0;background:#000000;opacity:0;
- pointer-events:none;z-index:2}
-/* 抽屉 */
-.rd-mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:70;
- opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility .22s ease-out}
+.rd-nav[disabled]{opacity:.26}
+/* 抽屉通用 */
+.rd-mask{position:fixed;left:0;top:0;right:0;bottom:0;z-index:70;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility .22s ease-out}
 .rd-mask.show{opacity:1;visibility:visible}
-.rd-toc{position:fixed;right:0;top:0;bottom:0;width:86%;max-width:420px;z-index:80;
- background:#ffffff;color:#111111;box-shadow:-3px 0 14px rgba(0,0,0,.22);overflow:hidden;
- visibility:hidden;transform:translateX(100%);-webkit-transform:translateX(100%);
- transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
-body.theme-dark .rd-toc{background:#151515;color:#e6e6e6}
-.rd-toc.show{visibility:visible;transform:translateX(0);-webkit-transform:translateX(0)}
-.rd-dh{height:48px;line-height:48px;padding:0 12px;border-bottom:1px solid rgba(0,0,0,.1);
- font-weight:bold;font-size:15px}
-body.theme-dark .rd-dh{border-color:rgba(255,255,255,.12)}
-.rd-tcw{padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.08)}
-body.theme-dark .rd-tcw{border-color:rgba(255,255,255,.1)}
-.rd-tcw input{margin:0;padding:8px 10px;font-size:14px}
-.rd-tcl{position:absolute;left:0;right:0;top:101px;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.rd-ti{display:block;padding:11px 12px;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;
- color:#0055cc;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.theme-dark .rd-ti{border-color:rgba(255,255,255,.08);color:#7db2ff}
-.rd-ti.on{background:rgba(0,102,204,.12);font-weight:bold}
-.rd-ti .pg{float:right;font-size:12px;opacity:.55;margin-left:8px;font-weight:normal}
-.rd-set{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#ffffff;color:#111111;
- border-radius:14px 14px 0 0;box-shadow:0 -3px 16px rgba(0,0,0,.22);overflow:hidden;max-height:82%;
- visibility:hidden;transform:translateY(100%);-webkit-transform:translateY(100%);
- transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
-body.theme-dark .rd-set{background:#151515;color:#e6e6e6}
-.rd-set.show{visibility:visible;transform:translateY(0);-webkit-transform:translateY(0)}
-.rd-sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px 20px;max-height:70vh}
-.rd-grp{margin:15px 0 7px;font-size:12px;letter-spacing:.05em;opacity:.6}
-.rd-row{display:block;padding:5px 0}
-.rd-lab{font-size:14px;margin-bottom:7px;line-height:1.3}
-.rd-lab .v{opacity:.6;font-size:12px;margin-left:6px}
-.seg{display:block;font-size:0;line-height:0}
-.sg{display:inline-block;font-size:13px;line-height:1.15;padding:8px 13px;margin:0 7px 7px 0;
- border:1px solid rgba(0,0,0,.2);border-radius:9px;background:rgba(0,0,0,.04);color:inherit;
- cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-body.theme-dark .sg{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
-.sg.on{background:#0066cc;border-color:#0066cc;color:#ffffff}
+.rd-toc,.rd-find{position:fixed;right:0;top:0;bottom:0;z-index:80;width:88%;max-width:400px;overflow:hidden;border-radius:16px 0 0 16px;background:#ffffff;background:var(--rd-panel,#ffffff);color:inherit;box-shadow:-8px 0 30px rgba(0,0,0,.18);visibility:hidden;-webkit-transform:translateX(100%);transform:translateX(100%);transition:transform .22s ease-out,visibility .22s ease-out;-webkit-transition:-webkit-transform .22s ease-out,visibility .22s ease-out}
+.rd-toc.show,.rd-find.show{visibility:visible;-webkit-transform:translateX(0);transform:translateX(0)}
+.rd-dh{position:relative;height:56px;box-sizing:border-box;-webkit-box-sizing:border-box;padding:0 58px 0 16px;border-bottom:1px solid rgba(0,0,0,.08);border-bottom-color:var(--rd-line,rgba(0,0,0,.08))}
+.rd-dh .t{display:block;overflow:hidden;font-size:16px;font-weight:600;line-height:56px;white-space:nowrap;text-overflow:ellipsis}
+.rd-dh .c{position:absolute;right:58px;top:0;font-size:11px;line-height:56px;color:#8a8a8e;color:var(--rd-sub,#8a8a8e)}
+.rd-x{position:absolute;right:8px;top:8px;width:40px;height:40px;padding:0;border:0;border-radius:20px;background:rgba(0,0,0,.05);background:var(--rd-soft,rgba(0,0,0,.05));color:#6a6a70;font-size:14px;line-height:40px;text-align:center;cursor:pointer}
+body.theme-dark .rd-x{color:#b0b0b6}
+.rd-tcw{padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.07);border-bottom-color:var(--rd-line,rgba(0,0,0,.07))}
+.rd-tcw input{display:block;width:100%;height:38px;box-sizing:border-box;-webkit-box-sizing:border-box;margin:0;padding:0 12px;border:1px solid transparent;border-radius:9px;background:rgba(0,0,0,.04);background:var(--rd-soft,rgba(0,0,0,.04));color:inherit;font-size:14px;line-height:36px;outline:none;-webkit-appearance:none}
+.rd-tcl,.rd-fcl{position:absolute;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rd-tcl{top:115px}
+.rd-fcl{top:115px}
+/* 目录条目 */
+.rd-ti{display:table;width:100%;table-layout:fixed;border-bottom:1px solid rgba(0,0,0,.06);border-bottom-color:var(--rd-line,rgba(0,0,0,.06));color:inherit;cursor:pointer}
+.rd-ti:active{background:rgba(0,0,0,.04)}
+.rd-ti .i{display:table-cell;width:44px;padding:12px 0;font-size:11px;text-align:center;vertical-align:top;color:#a0a0a6}
+.rd-ti .n{display:table-cell;padding:11px 14px 11px 0;font-size:13.5px;line-height:1.5;vertical-align:top;word-break:break-all}
+.rd-ti.on{background:rgba(0,113,227,.07);background:var(--rd-hl,rgba(0,113,227,.07));box-shadow:inset 3px 0 0 #0071e3;box-shadow:inset 3px 0 0 var(--rd-accent,#0071e3)}
+.rd-ti.on .i,.rd-ti.on .n{color:#0071e3;color:var(--rd-accent,#0071e3);font-weight:600}
+/* 书内搜索 */
+.rd-fi{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.06);border-bottom-color:var(--rd-line,rgba(0,0,0,.06));font-size:13.5px;line-height:1.6;cursor:pointer;word-break:break-all}
+.rd-fi:active{background:rgba(0,0,0,.04)}
+.rd-fi .ch{display:block;margin-bottom:2px;font-size:10.5px;color:#8a8a8e}
+.rd-fi .hit{color:#e03030;font-weight:700}
+/* 设置面板 */
+.rd-set{position:fixed;left:0;right:0;bottom:0;z-index:80;overflow:hidden;max-height:88%;border-radius:18px 18px 0 0;background:#ffffff;background:var(--rd-panel,#ffffff);color:inherit;box-shadow:0 -10px 36px rgba(0,0,0,.2);visibility:hidden;-webkit-transform:translateY(100%);transform:translateY(100%);transition:transform .26s ease-out,visibility .26s ease-out;-webkit-transition:-webkit-transform .26s ease-out,visibility .26s ease-out}
+.rd-set.show{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
+.rd-sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:70vh;padding:8px 14px 22px}
+.rd-prev{margin:8px 2px 10px;padding:13px 15px;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.035);background:var(--rd-soft,rgba(0,0,0,.035))}
+.rd-prev .pt{margin:0;text-indent:2em;word-break:break-all}
+.rd-card{margin:12px 0 0;padding:2px 14px 6px;border:1px solid rgba(0,0,0,.06);border-color:var(--rd-line,rgba(0,0,0,.06));border-radius:13px;background:rgba(255,255,255,.5)}
+body.theme-dark .rd-card{background:rgba(255,255,255,.03)}
+.rd-grp{margin:12px 0 2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#8a8a8e;color:var(--rd-sub,#8a8a8e)}
+.rd-row{padding:9px 0;border-top:1px solid rgba(0,0,0,.05);border-top-color:var(--rd-line,rgba(0,0,0,.05))}
+.rd-grp+.rd-row{border-top:0}
+.rd-lab{margin-bottom:8px;font-size:13.5px;line-height:1.4;color:#3a3a3c;color:var(--rd-fg,#3a3a3c)}
+body.theme-dark .rd-lab{color:#d0d0d4}
+.rd-lab .v{margin-left:6px;font-size:12px;color:#8a8a8e}
+.seg{margin:0 -3px;font-size:0;line-height:0}
+.sg{display:inline-block;margin:0 3px 4px;padding:7px 12px;border:1px solid rgba(0,0,0,.1);border-color:var(--rd-line,rgba(0,0,0,.1));border-radius:8px;background:transparent;color:#3a3a3c;font-size:12.5px;line-height:1.3;vertical-align:top;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.theme-dark .sg{color:#d0d0d4;border-color:rgba(255,255,255,.14)}
+.sg:active{background:rgba(0,0,0,.05)}
+.sg.on{background:#0071e3;background:var(--rd-accent,#0071e3);border-color:transparent;color:#ffffff}
+.sg.act{display:block;width:100%;margin:0 0 6px;padding:11px 12px;font-size:13.5px;text-align:left}
+.stepper{font-size:0;line-height:0}
+.step{display:inline-block;width:42px;height:34px;padding:0;border:1px solid rgba(0,0,0,.1);border-color:var(--rd-line,rgba(0,0,0,.1));border-radius:8px;background:transparent;color:inherit;font-size:18px;line-height:32px;text-align:center;vertical-align:middle;cursor:pointer}
+.sv{display:inline-block;min-width:64px;font-size:15px;font-weight:600;line-height:34px;text-align:center;vertical-align:middle}
+/* 亮度遮罩 */
+.rd-dim{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2;background:#000000;opacity:0;pointer-events:none}
 /* 阅读时提示条浮起 */
-body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+body.reading #topMsg{position:fixed;left:10px;right:10px;top:62px;bottom:auto;z-index:9;margin:0}
+/* 减少动效 */
+@media (prefers-reduced-motion:reduce){.rd-top,.rd-foot,.rd-toc,.rd-find,.rd-set,.rd-mask,.sh,.sh-mask{transition:none!important}}
+@media (max-width:359px){
+ .tool{font-size:12px}
+ .rd-tc.acts{width:120px}
+ .rd-tc.acts.sm{width:92px}
+ .rd-tb{padding:0 5px;font-size:12.5px}
+ .rd-foot{left:6px;right:6px;bottom:6px}
+ .bcover{width:70px;padding-left:12px}
+ .bc{width:48px;height:64px;line-height:64px;font-size:20px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="top">
-  <span class="site">📖 阅读器</span>
+ <div class="top rd-brand">
+  <span class="site">阅读器</span>
   <span class="tag">兼容版</span>
  </div>
  <div class="msg" id="topMsg"></div>
  <div id="vLib">
-  <div class="bar">
-   <button class="btn" id="btnImport" type="button">导入文档</button>
-   <button class="btn" id="btnTrash" type="button">回收站</button>
-   <button class="btn" id="btnReload" type="button">刷新</button>
-   <button class="btn" id="btnSource" type="button">🌐 书源</button>
-   <button class="btn" id="btnLibSet" type="button">⚙ 阅读设置</button>
+  <header class="lib-head">
+   <div class="lib-hrow">
+    <h1 class="lib-h1">书架</h1>
+    <div class="lib-hbtn"><button class="lib-icon" id="btnReload" type="button">刷新</button></div>
+   </div>
+   <div class="lib-sub" id="libStat">正在加载书库…</div>
+  </header>
+  <div class="lib-tools">
+   <button class="tool" id="btnImport" type="button">＋ 导入</button>
+   <button class="tool" id="btnSource" type="button">书源</button>
+   <button class="tool" id="btnLibSet" type="button">阅读设置</button>
+   <button class="tool" id="btnTrash" type="button">回收站</button>
+  </div>
+  <div class="lib-filter">
+   <div class="lib-search" id="libSearch">
+    <span class="mag"></span>
+    <input id="libQ" type="text" placeholder="搜索书名或分类" autocomplete="off">
+    <button class="qclear" id="libQClear" type="button" title="清空">✕</button>
+   </div>
+   <div class="chips" id="libCats"></div>
   </div>
   <div class="box" id="importBox">
    <div class="box-title">导入文档</div>
@@ -198,52 +267,57 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
     <button class="btn" id="btnImportCancel" type="button">取消</button>
    </div>
   </div>
-  <div id="libList"></div>
+  <div id="libList" class="lib-list"></div>
  </div>
   <div class="rd" id="vRead" style="display:none">
    <div class="rd-top" id="rdTop">
-    <button class="rd-tb" id="btnBack" type="button">« 书库</button>
-    <span class="rd-tt" id="rdTitle"></span>
-    <button class="rd-tb r" id="btnSet" type="button">⚙</button>
-    <button class="rd-tb r" id="btnFind" type="button">🔍</button>
-    <button class="rd-tb r" id="btnToc" type="button">目录</button>
+    <div class="rd-tc back"><button class="rd-tb rd-back" id="btnBack" type="button" title="返回书库">‹</button></div>
+    <div class="rd-tc title">
+     <div class="rd-bk" id="rdBook">书库</div>
+     <div class="rd-tt" id="rdTitle">正文</div>
+    </div>
+    <div class="rd-tc acts">
+     <button class="rd-tb" id="btnFind" type="button">搜索</button>
+     <button class="rd-tb" id="btnToc" type="button">目录</button>
+     <button class="rd-tb" id="btnSet" type="button">设置</button>
+    </div>
    </div>
    <div class="rd-stage" id="rdStage"><div class="rd-clip" id="rdClip"><div class="rd-flow" id="rdFlow"></div></div></div>
    <div class="rd-dim" id="rdDim"></div>
    <div class="rd-foot" id="rdFoot">
     <div class="rd-slide"><input type="range" id="rdRange" min="1" max="1" value="1"></div>
-    <div class="rd-fi">
+    <div class="rd-fnav">
      <div class="rd-fc"><button class="rd-nav" id="btnPrev" type="button" title="上一页">‹</button></div>
-     <div class="rd-fp" id="rdProgWrap"><span id="rdProg">1 / 1</span></div>
-     <div class="rd-fc r"><button class="rd-nav" id="btnNext" type="button" title="下一页">›</button></div>
+     <div class="rd-fp"><span id="rdProg">1 / 1</span></div>
+     <div class="rd-fc"><button class="rd-nav" id="btnNext" type="button" title="下一页">›</button></div>
     </div>
    </div>
   </div>
   <div class="rd-mask" id="rdMask"></div>
   <div class="rd-toc" id="rdToc">
-   <div class="rd-dh"><span id="rdTocTitle">目录</span><button class="rd-tb r" id="btnTocClose" type="button">✕</button></div>
+   <div class="rd-dh"><span class="t" id="rdTocTitle">目录</span><span class="c" id="rdTocCount"></span><button class="rd-x" id="btnTocClose" type="button">✕</button></div>
    <div class="rd-tcw"><input id="rdTocQ" type="text" placeholder="搜索章节标题" autocomplete="off"></div>
    <div class="rd-tcl" id="rdTocList"></div>
   </div>
   <div class="rd-find" id="rdFind">
-   <div class="rd-dh"><span>书内搜索</span><button class="rd-tb r" id="btnFindClose" type="button">✕</button></div>
+   <div class="rd-dh"><span class="t">书内搜索</span><button class="rd-x" id="btnFindClose" type="button">✕</button></div>
    <div class="rd-tcw"><input id="rdFindQ" type="text" placeholder="输入关键词，回车搜索" autocomplete="off"></div>
    <div class="rd-fcl" id="rdFindList"></div>
   </div>
   <div class="rd-set" id="rdSet">
-   <div class="rd-dh"><span>阅读设置</span><button class="rd-tb r" id="btnSetClose" type="button">✕</button></div>
+   <div class="rd-dh"><span class="t">阅读设置</span><button class="rd-x" id="btnSetClose" type="button">✕</button></div>
    <div class="rd-sbody" id="rdSetBody"></div>
   </div>
  <div id="vTrash" style="display:none">
   <div class="bar">
-   <button class="btn" id="btnBack2" type="button">« 返回书库</button>
+   <button class="btn" id="btnBack2" type="button">‹ 返回书架</button>
    <button class="btn" id="btnEmpty" type="button">清空回收站</button>
   </div>
   <div id="trashList"></div>
  </div>
  <div id="vSource" style="display:none">
   <div class="bar">
-   <button class="btn" id="btnSrcBack" type="button">« 书库</button>
+   <button class="btn" id="btnSrcBack" type="button">‹ 书架</button>
    <button class="btn" id="btnSrcMgr" type="button">书源管理</button>
   </div>
   <div class="box" id="srcMgrBox">
@@ -265,7 +339,7 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
   <div id="srcResults"></div>
   <div id="srcTocPane" style="display:none">
    <div class="bar">
-    <button class="btn" id="btnTocBack" type="button">« 返回结果</button>
+    <button class="btn" id="btnTocBack" type="button">‹ 返回结果</button>
     <span class="mini" id="srcBookTitle"></span>
     <button class="btn" id="btnSwapSrc" type="button" style="display:none">换源</button>
    </div>
@@ -274,18 +348,23 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
   </div>
   <div class="rd" id="srcReadPane" style="display:none">
    <div class="rd-top show" id="srcTop">
-    <button class="rd-tb" id="btnRdBack" type="button">« 目录</button>
-    <span class="rd-tt" id="srcChapTitle"></span>
-    <button class="rd-tb r" id="btnRdNext" type="button">下一章 »</button>
-    <button class="rd-tb r" id="btnRdPrev" type="button">« 上一章</button>
+    <div class="rd-tc back"><button class="rd-tb rd-back" id="btnRdBack" type="button" title="返回目录">‹</button></div>
+    <div class="rd-tc title">
+     <div class="rd-bk" id="srcBook">书源</div>
+     <div class="rd-tt" id="srcChapTitle"></div>
+    </div>
+    <div class="rd-tc acts sm">
+     <button class="rd-tb" id="btnRdPrev" type="button" title="上一章">上章</button>
+     <button class="rd-tb" id="btnRdNext" type="button" title="下一章">下章</button>
+    </div>
    </div>
    <div class="rd-stage" id="srcStage"><div class="rd-clip" id="srcClip"><div class="rd-flow" id="srcFlow"></div></div></div>
    <div class="rd-foot" id="srcFoot">
     <div class="rd-slide"><input type="range" id="srcRange" min="1" max="1" value="1"></div>
-    <div class="rd-fi">
+    <div class="rd-fnav">
      <div class="rd-fc"><button class="rd-nav" id="btnRdPrev2" type="button" title="上一页">‹</button></div>
-     <div class="rd-fp" id="srcProgWrap"><span id="srcProg">1 / 1</span></div>
-     <div class="rd-fc r"><button class="rd-nav" id="btnRdNext2" type="button" title="下一页">›</button></div>
+     <div class="rd-fp"><span id="srcProg">1 / 1</span></div>
+     <div class="rd-fc"><button class="rd-nav" id="btnRdNext2" type="button" title="下一页">›</button></div>
     </div>
    </div>
   </div>
@@ -294,6 +373,14 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
   <a href="https://reader.yongjiu.ccwu.cc/reader/web/list">进入纯HTML模式（无需脚本）</a><br>
   兼容轻量版 · 适配老设备 / 墨水屏
  </div>
+</div>
+<div class="sh-mask" id="libSheetMask"></div>
+<div class="sh" id="libSheet">
+ <div class="sh-t" id="libSheetTitle">书名</div>
+ <button class="sh-b" type="button" onclick="libMenuAct('read')">继续阅读</button>
+ <button class="sh-b" type="button" onclick="libMenuAct('rename')">重命名</button>
+ <button class="sh-b danger" type="button" onclick="libMenuAct('delete')">移入回收站</button>
+ <button class="sh-b cancel" type="button" onclick="libMenuClose()">取消</button>
 </div>
 <noscript>
  <div style="padding:16px;border:1px solid #d9a300;background:#fff8e1;color:#333333">
@@ -380,20 +467,115 @@ function loadList(){
 
 function findDoc(id){for(var i=0;i<DOCS.length;i++){if(DOCS[i].id===id)return DOCS[i];}return null;}
 
+var LIB_CAT='all',LIB_Q='',LIB_MENU_ID='';
+var LIB_COVER=[['#eef3fb','#4a6b9a'],['#f6efe7','#8a6a45'],['#eaf5ee','#3f7a5a'],['#f8eef0','#9a5560'],['#f0eef8','#63598f'],['#eef6f8','#3d7280']];
+function libBooks(){
+ var arr=[],i;
+ for(i=0;i<DOCS.length;i++){if(DOCS[i]&&!DOCS[i].deleted)arr.push(DOCS[i]);}
+ return arr;
+}
+function libHash(s){var h=0,i;s=String(s||'');for(i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%99991;}return h;}
+function libInit(t){var s=trimS(t||'');return s?s.substring(0,1):'书';}
+function libCatList(arr){
+ var map={},out=[],i,c;
+ for(i=0;i<arr.length;i++){
+  c=trimS(arr[i].category||'')||'未分类';
+  map[c]=(map[c]||0)+1;
+ }
+ for(c in map){if(map.hasOwnProperty(c))out.push([c,map[c]]);}
+ out.sort(function(a,b){return b[1]-a[1];});
+ return out;
+}
+function libMatch(d){
+ if(LIB_CAT!=='all'&&(trimS(d.category||'')||'未分类')!==LIB_CAT)return 0;
+ if(!LIB_Q)return 1;
+ var q=LIB_Q.toLowerCase();
+ return (String(d.title||'').toLowerCase().indexOf(q)>=0)||(String(d.category||'').toLowerCase().indexOf(q)>=0);
+}
+function libSetCat(c){LIB_CAT=c||'all';renderLib();}
+function libQChanged(){
+ var q=trimS(val('libQ'));
+ LIB_Q=q;
+ var box=$('libSearch');if(box)box.className='lib-search'+(q?' hasq':'');
+ renderLib();
+}
+function libMenuOpen(id,e){
+ if(e){e.cancelBubble=true;if(e.stopPropagation)e.stopPropagation();}
+ var d=findDoc(id);if(!d)return;
+ LIB_MENU_ID=id;
+ setText('libSheetTitle',d.title||id);
+ var m=$('libSheetMask'),s=$('libSheet');
+ if(m)m.className='sh-mask show';
+ if(s)s.className='sh show';
+}
+function libMenuClose(){
+ LIB_MENU_ID='';
+ var m=$('libSheetMask'),s=$('libSheet');
+ if(m)m.className='sh-mask';
+ if(s)s.className='sh';
+}
+function libMenuAct(a){
+ var id=LIB_MENU_ID;
+ libMenuClose();
+ if(!id)return;
+ if(a==='read')openDoc(id);
+ else if(a==='rename')renameDoc(id);
+ else if(a==='delete')delDoc(id);
+}
 function renderLib(){
  var el=$('libList');if(!el)return;
- var arr=[],i;
- for(i=0;i<DOCS.length;i++){if(!DOCS[i].deleted){arr.push(DOCS[i]);}}
- arr.sort(function(a,b){return (b.lastReadAt||0)-(a.lastReadAt||0);});
+ var all=libBooks(),cats=libCatList(all),arr=[],i;
+ all.sort(function(a,b){return (b.lastReadAt||0)-(a.lastReadAt||0);});
+ for(i=0;i<all.length;i++){if(libMatch(all[i]))arr.push(all[i]);}
+ var reading=0,done=0;
+ for(i=0;i<all.length;i++){
+  var pr=all[i].progress||0;
+  if(pr>=0.999)done++;else if(pr>0)reading++;
+ }
+ var ss=statSummary();
+ var st='共 '+all.length+' 本';
+ if(reading)st+=' · 在读 '+reading;
+ if(done)st+=' · 已读完 '+done;
+ if(ss&&ss.today&&ss.today!=='0 分钟')st+=' · 今日 '+ss.today;
+ setText('libStat',st);
+ var ce=$('libCats'),ch='';
+ if(cats.length>1){
+  ch+='<button type="button" class="chip'+(LIB_CAT==='all'?' on':'')+'">全部<span class="n">'+all.length+'</span></button>';
+  for(i=0;i<cats.length;i++){
+   ch+='<button type="button" class="chip'+(LIB_CAT===cats[i][0]?' on':'')+'">'+esc(cats[i][0])+'<span class="n">'+cats[i][1]+'</span></button>';
+  }
+ }
+ if(ce){
+  ce.innerHTML=ch;
+  ce.style.display=ch?'block':'none';
+  var cbs=ce.getElementsByTagName('button');
+  for(i=0;i<cbs.length;i++){
+   (function(btn,idx){
+    on(btn,'click',function(){libSetCat(idx===0?'all':cats[idx-1][0]);});
+   })(cbs[i],i);
+  }
+ }
  var h='';
- if(!arr.length){h='<div class="empty">书库为空，点上方「导入文档」开始</div>';}
+ if(!all.length){
+  h='<div class="empty"><div class="eico">书</div><div class="et">书架还是空的</div><div class="es">导入一本 TXT 或粘贴正文，就可以开始阅读了</div><div style="margin-top:16px"><button class="btn primary" type="button" onclick="showImport()">＋ 导入第一本书</button></div></div>';
+ }else if(!arr.length){
+  h='<div class="empty"><div class="et">没有匹配的书</div><div class="es">换个关键词，或者选择「全部」分类</div></div>';
+ }
  for(i=0;i<arr.length;i++){
-  var d=arr[i];var pct=Math.round((d.progress||0)*100);
-  h+='<div class="doc"><span class="t" style="cursor:pointer;color:#0055cc" onclick="openDoc(\''+attr(d.id)+'\')">'+esc(d.title||d.id)+'</span>';
-  h+='<div class="m">'+esc(d.category||'未分类')+' · '+pct+'%'+(d.lastReadAt?(' · '+fmtDate(d.lastReadAt)):'')+'</div>';
-  h+='<div class="row"><button type="button" class="btn" onclick="openDoc(\''+attr(d.id)+'\')">'+(pct>0?'继续阅读':'开始阅读')+'</button>';
-  h+='<button type="button" class="btn" onclick="renameDoc(\''+attr(d.id)+'\')">改名</button>';
-  h+='<button type="button" class="btn" onclick="delDoc(\''+attr(d.id)+'\')">删除</button></div></div>';
+  var d=arr[i],p=Math.round((d.progress||0)*100);
+  if(p>100)p=100;if(p<0)p=0;
+  var cv=LIB_COVER[libHash(d.title||d.id)%LIB_COVER.length];
+  var pt=p>=100?'已读完':(p>0?(p+'%'):'未读');
+  var meta=esc(trimS(d.category||'')||'未分类');
+  if(d.lastReadAt)meta+=' · '+fmtDate(d.lastReadAt);else meta+=' · 尚未阅读';
+  if(d.bookmarks&&d.bookmarks.length)meta+=' · 书签 '+d.bookmarks.length;
+  var sid=attr(d.id);
+  h+='<div class="book" onclick="openDoc(\''+sid+'\')">';
+  h+='<div class="bcover"><div class="bc" style="background:'+cv[0]+';color:'+cv[1]+'">'+esc(libInit(d.title||d.id))+'</div></div>';
+  h+='<div class="bmain"><div class="bt">'+esc(d.title||d.id)+'</div><div class="bmeta">'+meta+'</div>';
+  h+='<div class="bprog"><div class="bpb"><div class="tr"><div class="fl" style="width:'+p+'%"></div></div></div><div class="bpct">'+pt+'</div></div></div>';
+  h+='<div class="bmore"><button class="more" type="button" onclick="libMenuOpen(\''+sid+'\',event)" title="更多操作">…</button></div>';
+  h+='</div>';
  }
  el.innerHTML=h;
 }
@@ -2032,8 +2214,10 @@ function openChapter(i){
  SR_CHIDX=i;
 
  function render(body,fromCache){
+  var bk=$('srcBook');
+  if(bk)bk.textContent=(SR_SEL?SR_SEL.name:'书源')+' · 第 '+(i+1)+'/'+SR_CHS.length+' 章';
   var t=$('srcChapTitle');
-  if(t){t.textContent='第 '+(i+1)+'/'+SR_CHS.length+' 章（'+calcPct(i+1,SR_CHS.length)+'）· '+ch.name+' · 本章 '+body.length+' 字 · '+(fromCache?'缓存':'加载 '+elapsed(t0));}
+  if(t){t.textContent=ch.name;t.title='本章 '+body.length+' 字 · '+(fromCache?'缓存':'加载 '+elapsed(t0));}
   showSrcRead();
   VIEW.src.defTitle=ch.name;
   /* 关键：预取/加载可能落后于用户点击，只有仍停在目标章节时才渲染 */
@@ -2138,6 +2322,9 @@ function bind(){
  on($('btnReload'),'click',function(){loadList();});
  on($('btnBack'),'click',backToLib);
  on($('btnBack2'),'click',function(){show('lib');renderLib();});
+ on($('libQ'),'input',libQChanged);
+ on($('libQClear'),'click',function(){var q=$('libQ');if(q){q.value='';}libQChanged();});
+ on($('libSheetMask'),'click',libMenuClose);
  on($('btnToc'),'click',function(){rdDrawer('toc');});
  on($('btnSet'),'click',function(){rdDrawer('set');});
  on($('btnTocClose'),'click',rdCloseDrawers);
@@ -2665,7 +2852,7 @@ function rdDrawer(w){
   rdSetRender();
   var s=$('rdSet');if(s)s.className='rd-set show';
   var b=$('rdSetBody');
-  if(b&&s){try{b.style.maxHeight=Math.max(200,s.offsetHeight-54)+'px';}catch(e){b.style.maxHeight='70vh';}}
+  if(b&&s){try{b.style.maxHeight=Math.max(200,s.offsetHeight-58)+'px';}catch(e){b.style.maxHeight='70vh';}}
  }
 }
 function rdCycleTheme(){
@@ -2694,35 +2881,46 @@ function rdSetAct(name){
  }
 }
 
+function rdPrevHtml(){
+ var c=RD_CFG,ff=RD_FONTS[c.font]||'inherit';
+ var ls=(c.ls*1)?(c.ls+'px'):'normal';
+ var ta=(c.align==='justify')?'justify':'left';
+ return '<div class="rd-prev"><p class="pt" style="font-size:'+c.fs+'px;line-height:'+c.lh+';font-family:'+ff+';letter-spacing:'+ls+';text-align:'+ta+';text-indent:'+(c.ind?'2em':'0')+'">书籍是随身携带的避难所。调整字号、行距、字距与对齐，正文会立即按新样式重新排版。</p></div>';
+}
 function rdSetRender(){
  var b=$('rdSetBody');if(!b)return;
- var h='',i,j,d,cur,dd;
+ var h=rdPrevHtml(),i,j,d,cur,open=0;
+ function cardOpen(g){if(open)h+='</div>';h+='<div class="rd-card">';if(g)h+='<div class="rd-grp">'+esc(g)+'</div>';open=1;}
  for(i=0;i<RD_SET_DEF.length;i++){
   d=RD_SET_DEF[i];
-  if(d[0]==='grp'){h+='<div class="rd-grp">'+esc(d[1])+'</div>';continue;}
+  if(d[0]==='grp'){cardOpen(d[1]);continue;}
+  if(!open)cardOpen('');
   if(d[0]==='seg'){
    cur=String(RD_CFG[d[1]]);
    h+='<div class="rd-row"><div class="rd-lab">'+esc(d[2])+'</div><div class="seg">';
    for(j=0;j<d[3].length;j++){
-    var on=(String(d[3][j][0])===cur)?' on':'';
-    h+='<button type="button" class="sg'+on+'" onclick="rdSetK(\''+attr(d[1])+'\',\''+attr(String(d[3][j][0]))+'\')">'+esc(String(d[3][j][1]))+'</button>';
+    var sel=(String(d[3][j][0])===cur)?' on':'';
+    h+='<button type="button" class="sg'+sel+'" onclick="rdSetK(\''+attr(d[1])+'\',\''+attr(String(d[3][j][0]))+'\')">'+esc(String(d[3][j][1]))+'</button>';
    }
    h+='</div></div>';
    continue;
   }
   if(d[0]==='act'){
-   h+='<div class="rd-row"><button type="button" class="sg" onclick="rdSetAct(\''+attr(d[1])+'\')">'+esc(d[2])+'</button></div>';
+   h+='<div class="rd-row"><button type="button" class="sg act" onclick="rdSetAct(\''+attr(d[1])+'\')">'+esc(d[2])+'</button></div>';
    continue;
   }
-  h+='<div class="rd-row"><div class="rd-lab">'+esc(d[2])+'<span class="v">'+esc(String(RD_CFG[d[1]]))+'</span></div><div class="seg">';
-  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',-1)">−</button>';
-  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',1)">＋</button>';
-  h+='</div></div>';
+  var vv=(d[1]==='lh')?(Math.round((RD_CFG[d[1]]*1)*10)/10):(RD_CFG[d[1]]*1);
+  vv=String(vv);
+  h+='<div class="rd-row"><div class="rd-lab">'+esc(d[2])+'<span class="v">'+esc(vv)+'</span></div>';
+  h+='<div class="stepper"><button type="button" class="step" onclick="rdNum(\''+attr(d[1])+'\',-1)">−</button>';
+  h+='<span class="sv">'+esc(vv)+'</span>';
+  h+='<button type="button" class="step" onclick="rdNum(\''+attr(d[1])+'\',1)">＋</button></div></div>';
  }
- h+='<div class="rd-grp">其它</div>';
+ if(open)h+='</div>';
+ h+='<div class="rd-card"><div class="rd-grp">其它</div>';
  h+='<div class="rd-row"><div class="rd-lab">纯HTML模式<span class="v">无需脚本</span></div>';
  h+='<a class="sg" style="display:inline-block;text-decoration:none;color:inherit" href="https://reader.yongjiu.ccwu.cc/reader/web/list">在纯HTML模式打开书库</a></div>';
- h+='<div class="rd-row" style="margin-top:18px"><button type="button" class="sg" onclick="rdReset()">恢复默认设置</button></div>';
+ h+='<div class="rd-row"><button type="button" class="sg act" onclick="rdReset()">恢复默认设置</button></div></div>';
  b.innerHTML=h;
 }
 /* 简繁开关改变正文内容本身，必须按原文 + 原阅读位置重新排版 */
@@ -2770,10 +2968,25 @@ function rdTocRender(){
   if(q&&items[i].t.toLowerCase().indexOf(q)<0)continue;
   if(shown>=4000){h+='<div class="empty">条目过多，请输入关键词过滤</div>';break;}
   shown++;
-  h+='<div class="rd-ti'+(i===curIdx?' on':'')+'" onclick="rdTocGo('+items[i].pos+')">'+esc(items[i].t)+'</div>';
+  h+='<div class="rd-ti'+(i===curIdx?' on':'')+'" onclick="rdTocGo('+items[i].pos+')"><span class="i">'+(i+1)+'</span><span class="n">'+esc(items[i].t)+'</span></div>';
  }
  if(!items.length)h='<div class="empty">未识别到章节标题</div>';
  list.innerHTML=h;
+ var c=$('rdTocCount');
+ if(c)c.textContent=items.length?('共 '+items.length+' 章'):'';
+ /* 打开时把当前章滚到可视区中部 */
+ if(curIdx>=0&&!q){
+  try{
+   var rows=list.getElementsByTagName('div');
+   for(i=0;i<rows.length;i++){
+    if(rows[i].className.indexOf(' on')>0){
+     var top=rows[i].offsetTop||0;
+     list.scrollTop=Math.max(0,top-Math.round(list.clientHeight*0.35));
+     break;
+    }
+   }
+  }catch(e){}
+ }
 }
 function rdTocGo(pos){
  rdCloseDrawers();
@@ -2854,6 +3067,7 @@ function rdOpenContent(d){
   var v=VIEW.doc;
   v.defTitle=(CUR.title||'');
   v.onMove=function(){rdSaveProg(0);};
+  setText('rdBook',CUR.title||'书库');
   rdSetTitle();
   v.setDoc(CONTENT,d.progress||0,true);
   rdShowUI(1);
