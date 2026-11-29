@@ -23,6 +23,9 @@ body.theme-dark .tag{background:rgba(255,255,255,.1);color:#9a9aa0}
 .lib-h1{display:table-cell;margin:0;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.02em;vertical-align:middle}
 .lib-hbtn{display:table-cell;width:auto;text-align:right;vertical-align:middle}
 .lib-icon{height:32px;padding:0 13px;border:1px solid rgba(0,0,0,.08);border-color:var(--rd-line,rgba(0,0,0,.08));border-radius:16px;background:#ffffff;background:var(--rd-card,#ffffff);color:#6a6a70;color:var(--rd-sub,#6a6a70);font-size:12.5px;line-height:30px;cursor:pointer;vertical-align:top;-webkit-appearance:none}
+.lib-hbtn .lib-icon+.lib-icon{margin-left:7px}
+.lib-icon#btnHome{color:#0071e3;color:var(--rd-accent,#0071e3);border-color:rgba(0,113,227,.28)}
+body.theme-dark .lib-icon#btnHome{border-color:rgba(90,170,255,.35)}
 .lib-icon:active{background:rgba(0,0,0,.05)}
 .lib-sub{margin-top:7px;font-size:12.5px;color:#8a8a8e;color:var(--rd-sub,#8a8a8e)}
 .lib-tools{display:table;width:100%;table-layout:fixed;background:#ffffff;background:var(--rd-card,#ffffff);border:1px solid rgba(0,0,0,.07);border-color:var(--rd-line,rgba(0,0,0,.07));border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -135,8 +138,8 @@ body.rd-nomark .rd-brand{display:none!important}
 .rd-tc{display:table-cell;vertical-align:middle}
 .rd-tc.back{width:46px;padding-left:2px;text-align:center}
 .rd-tc.title{overflow:hidden;padding-right:2px}
-.rd-tc.acts{width:132px;padding-right:2px;text-align:right;white-space:nowrap}
-.rd-tc.acts.sm{width:100px}
+.rd-tc.acts{width:176px;padding-right:2px;text-align:right;white-space:nowrap}
+.rd-tc.acts.sm{width:132px}
 .rd-tb{display:inline-block;height:44px;padding:0 7px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:13px;line-height:44px;vertical-align:top;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rd-tb:active{background:rgba(0,0,0,.06)}
 .rd-back{width:42px;padding:0;color:#5a5a5f;color:var(--rd-sub,#5a5a5f);font-size:26px;line-height:42px}
@@ -215,8 +218,8 @@ body.reading #topMsg{position:fixed;left:10px;right:10px;top:62px;bottom:auto;z-
 @media (prefers-reduced-motion:reduce){.rd-top,.rd-foot,.rd-toc,.rd-find,.rd-set,.rd-mask,.sh,.sh-mask{transition:none!important}}
 @media (max-width:359px){
  .tool{font-size:12px}
- .rd-tc.acts{width:120px}
- .rd-tc.acts.sm{width:92px}
+ .rd-tc.acts{width:158px}
+ .rd-tc.acts.sm{width:120px}
  .rd-tb{padding:0 5px;font-size:12.5px}
  .rd-foot{left:6px;right:6px;bottom:6px}
  .bcover{width:70px;padding-left:12px}
@@ -235,7 +238,7 @@ body.reading #topMsg{position:fixed;left:10px;right:10px;top:62px;bottom:auto;z-
   <header class="lib-head">
    <div class="lib-hrow">
     <h1 class="lib-h1">书架</h1>
-    <div class="lib-hbtn"><button class="lib-icon" id="btnReload" type="button">刷新</button></div>
+    <div class="lib-hbtn"><button class="lib-icon" id="btnHome" type="button" title="返回网址储存首页">⌂ 回首页</button><button class="lib-icon" id="btnReload" type="button">刷新</button></div>
    </div>
    <div class="lib-sub" id="libStat">正在加载书库…</div>
   </header>
@@ -277,6 +280,7 @@ body.reading #topMsg{position:fixed;left:10px;right:10px;top:62px;bottom:auto;z-
      <div class="rd-tt" id="rdTitle">正文</div>
     </div>
     <div class="rd-tc acts">
+     <button class="rd-tb" id="btnHome2" type="button" title="返回网址储存首页">⌂ 首页</button>
      <button class="rd-tb" id="btnFind" type="button">搜索</button>
      <button class="rd-tb" id="btnToc" type="button">目录</button>
      <button class="rd-tb" id="btnSet" type="button">设置</button>
@@ -2320,6 +2324,8 @@ function bind(){
  on($('btnDoImport'),'click',doImport);
  on($('btnTrash'),'click',showTrash);
  on($('btnReload'),'click',function(){loadList();});
+ on($('btnHome'),'click',goHome);
+ on($('btnHome2'),'click',goHome);
  on($('btnBack'),'click',backToLib);
  on($('btnBack2'),'click',function(){show('lib');renderLib();});
  on($('libQ'),'input',libQChanged);
@@ -3111,6 +3117,14 @@ function openDoc(id,isRetry){
 }
 var RD_DLTRY=0;
 function backToLib(){saveProgressNow();show('lib');renderLib();}
+
+/* 回首页（网址储存 index.html）：先存阅读进度，再跳转。
+ * 用相对路径 'index.html'，这样部署在根目录或子目录都能正确解析。
+ * 老设备兼容：location.href 是最原始可靠的跳转方式，不依赖 history/pushState。 */
+function goHome(){
+ try{saveProgressNow();}catch(e){}
+ try{location.href='index.html';}catch(e){location.replace('index.html');}
+}
 init();
 </script>
 <script type="text/javascript" src="cf-bubble.js"></script>
