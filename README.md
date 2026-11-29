@@ -117,6 +117,11 @@ Promise/async 请求管线 —— 这些要么依赖现代语法，要么在电�
 - 📖 适配版阅读器（站内）: https://lite-3d8c30u.maozi.io/reader.html
 - 📄 纯HTML模式（无需脚本）: https://reader.yongjiu.ccwu.cc/reader/web/list
 
+## 配套网页聊天
+- 🗨️ 网页聊天（兼容版）: https://webchat-10i3d8c30u.maozi.io/ —— 首页导航栏「🗨️ 网页聊天」进入
+- 与本站同源的兼容版聊天前端：DeepSeek / Grok 网页版登录态经 Worker 反代复用，无需各自登录
+- 那边顶栏有「⌂ 返回」回到本站首页；右下角有 CF 节点悬浮球，显示当前 Cloudflare 边缘节点与响应耗时、点击可刷新网络
+
 ### 书源（legado 书源直读，2026-10-30 重写）
 网页端直接读取 **阅读（legado）格式的书源 JSON**，不需要安装 App、不需要自建后端解析规则——
 规则在浏览器里用 DOM + XPath 求值，抓取走 `reader.yongjiu.ccwu.cc` 代理（解决跨域，并在服务端把 GBK 转成 UTF-8）。
