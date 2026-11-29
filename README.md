@@ -247,3 +247,48 @@ python3 tools/gen_static.py ./links.json
 
 ## 数据写入
 数据写入走 API 双域名兜底：`api.yongjiu.ccwu.cc` 失败自动切到 `api2.yongjiu.ccwu.cc`，选中的域名记在 `localStorage['lite_api_best']`，下次打开优先使用。
+
+## 数据读取（2026-11-29 修复）
+
+### 故障现象
+
+老设备打开页面永远显示「离线缓存」的旧数据，看不到云端最新版本；同一台设备上备忘录却能正常远端拉取。
+说明网络本身没问题，是**网址数据的读取链路**断了。
+
+### 根因（三个叠加）
+
+| # | 数据源 | 问题 |
+|---|---|---|
+| 1 | `/lite1/links.json`（首源） | 写死成绝对路径，**只有 github.io 域名下才存在**；部署到 `lite.yongjiu.ccwu.cc` / `lite-3d8c30u.maozi.io` 时返回 **404**，首源必失败 |
+| 2 | `nav.yongjiu.ccwu.cc/links.json` | 响应**没有 `Access-Control-Allow-Origin`**，浏览器跨域请求被拦并**静默失败**（`curl` 看不出来，容易误判成服务正常） |
+| 3 | `raw.githubusercontent.com` | 国内网络**连接超时**（实测 15s 无响应） |
+
+四个源里只有 `github.io` 可用，而它国内访问慢（实测 5.5s，对比反代 0.8s）；
+一旦它超时，`loadFrom` 全部失败后代码直接 `msg('使用离线缓存数据')` 返回，**再也不会尝试任何云端接口**。
+
+### 修复内容
+
+1. **数据源改为按当前部署域名动态推导**，不再写死绝对路径：
+   - 本站同源 `links.json`（由 `location.pathname` 推导目录，部署到哪个域名都能读）
+   - 本站 `/lite1/links.json` 静态副本
+   - `github.io` 跨域源（自带 CORS）
+   - `nav` 镜像（缺 CORS，仅同源时兜底，故排最后）
+2. **新增 GitHub API 反代兜底**（`loadFromApi`）：静态源全失败后自动走
+   `api.yongjiu.ccwu.cc` → `api2.yongjiu.ccwu.cc` 的 contents 接口，
+   该接口**带 `Access-Control-Allow-Origin: *`** 且国内实测 0.8s，是最稳的路径。
+3. **新增 `decodeApiContent`**：contents 接口返回的是 `{content: base64}` 包装，
+   需 base64 解码后再解析 JSON。为兼容老设备**不使用 `atob`**（旧内核可能没有），
+   改用页面自带的 `B64K` 表手写解码。
+4. **内嵌静态快照同步到最新**：`SNP` 与静态列表原来停在 2026-10-02（29 条），
+   用 `tools/gen_static.py` 重新生成到 34 条，补上 `muse.ai`、`tailscale` 等 6 条。
+
+### 验证
+
+```
+站点部署在根目录   : /links.json → /lite1/links.json → github.io → nav → API 兜底
+站点部署在子目录   : /lite/links.json → /lite1/links.json → github.io → nav → API 兜底
+api.yongjiu 实测   : HTTP 200, 0.8s, CORS: *
+github.io 实测     : HTTP 200, 5.5s, CORS: *
+nav 实测           : HTTP 200, 无 CORS（浏览器会拦）
+```
+
