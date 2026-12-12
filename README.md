@@ -97,9 +97,9 @@
   - **单次对话**：`single_chat: true`，Worker 钉死同一个 `chat_session`，网页版里始终只有一个对话
   - 其它 OpenAI 兼容接口没有这些私有字段，故对它们隐藏全部开关
 - **选择固定对话**（2026-11-07）：在网页版模型下点「＋ 新对话」会先弹出会话列表
-  （数据来自反代的 `GET /v1/sessions`），可挑一个已有的网页版对话，导入它最近 N 条
-  （默认 5，可调 0~20）作为上下文；导入后本对话记住 `pinnedSessionId`，
-  后续消息都写回那个网页版对话，而更早的聊天仍只保留在浏览器本地
+  （数据来自反代的 `GET /v1/sessions`），可挑一个已有的网页版会话，导入其最近 N 条
+  （默认 5，可调 0~20）作为上下文；导入后由 `pinnedSessionId` 记住该会话，
+  后续消息都写回同一个网页版会话，而更早的内容仍只保留在浏览器本地
 - **主题**：亮 / 暗切换，与 `reader.html` 同一套配色
 - **网络健壮性**：请求超时（非流式 60s / 流式 180s）、错误分类提示（超时 / 网络错误 / HTTP 码）
 
@@ -298,4 +298,42 @@ api.yongjiu 实测   : HTTP 200, 0.8s, CORS: *
 github.io 实测     : HTTP 200, 5.5s, CORS: *
 nav 实测           : HTTP 200, 无 CORS（浏览器会拦）
 ```
+
+### 同一类故障的复发（2026-12-12 修复）
+
+同一个坑后来又踩了一次，而且症状更具迷惑性：**页面能打开，但里面全是离线的**。
+
+| 症状 | 用户看到的样子 |
+|---|---|
+| 静态文件正常加载 | 页面、样式、文字都在 |
+| 所有 XHR/fetch 被拦 | 列表停在快照、阅读器不拉云端、悬浮球显示「不连接」 |
+
+根因是**后端 Worker 的 CORS 白名单漏了本站域名**（自定义域后来才加，白名单忘了同步）。
+用真实浏览器（CDP）在线上页面上下文里逐个后端探测才定位到：
+
+```
+https://lite-3d8c30u.maozi.io  → reader 200  vault-sync 200  deepseek-web 200  api 200  nav BLOCKED
+https://xdd2024030565-spec.github.io → 全部 BLOCKED（不在任何白名单）
+https://lite.yongjiu.ccwu.cc   → vault-sync 200  reader 200  deepseek-web BLOCKED
+```
+
+**为什么难查**：`curl` 不校验 CORS，命令行测一切正常；浏览器里却全挂。
+排查这类问题必须用真浏览器，不能只看 `curl -I`。
+
+**本次修复**：
+
+1. `lite1/worker/deepseek/wrangler.toml` 的 `ALLOW_ORIGIN` 补上
+   `lite.yongjiu.ccwu.cc`、`webchat.yongjiu.ccwu.cc`（同步改了 `deploy-api.mjs`）。
+   `deepseek-web` 对未命中的来源会回显 `Access-Control-Allow-Origin: https://nav.yongjiu.ccwu.cc`，
+   浏览器直接拒绝 —— 这就是「内容全离线」的机制。
+2. 悬浮球探测目标改为**同源优先**，并修正判定：静态站的同源入口必然 404，
+   但 CF 照样回 `cf-ray`，旧的宽松判定（`status < 500` 即算通）会把
+   「路径不存在」误报成「网络已连接」，正好掩盖真实故障。现在 404 判失败。
+3. 失败提示不再笼统说「检查网络」：页面本身能打开就说明网络基本通，
+   提示改为直接点名「本站在 CORS 白名单里缺失（本站 xxx）」。
+4. `reader.html` 补 `x.onerror` / `x.ontimeout`：网络层失败（DNS/断网/CORS）
+   不会走 `onreadystatechange`，以前表现为「点了没反应、一直转圈」。
+
+> **部署提醒**：Worker 的白名单改在仓库里只是改了源码，必须 `wrangler deploy`
+> 才生效。新增域名时**三处一起改**：worker 的 `ALLOW_ORIGIN`、`deploy-api.mjs`、本文档的清单。
 

@@ -86,7 +86,31 @@ body.theme-dark .think .think-body{color:#8a8a8a}
  .wrap{padding:0 10px}
  .btn{padding:8px 11px}
 }
+
+/* ===== 老内核兜底（kernel compat）=====
+ * lite 三页的 var(--x) 全部带 fallback，色板本身不会塌；
+ * 这里只补「老内核把整条含 var() 的声明丢弃」时的视觉底线，
+ * 并保证表单控件字号 >=16px（否则 Android 聚焦输入框会自动放大）。
+ * .k-comp 标记由 <head> 里的内联探测脚本打上。
+ */
+html.k-comp body{-webkit-text-size-adjust:100%}
+html.k-comp *{-webkit-tap-highlight-color:transparent;-webkit-box-sizing:border-box;box-sizing:border-box}
+html.k-comp input,html.k-comp textarea,html.k-comp select{font-family:inherit;font-size:16px;line-height:1.5}
+html.k-comp a{word-break:break-all}
 </style>
+<script type="text/javascript">
+/* 老内核探测：在所有样式生效前给 <html> 打 k-comp 标记（纯 ES5，失败也不影响页面） */
+(function(w,d){try{
+ var r=d.documentElement,ua=(w.navigator&&w.navigator.userAgent)||"",legacy=false;
+ var m=/(?:Chrome|Chromium|CriOS)\/(\d+)/.exec(ua);if(m&&parseInt(m[1],10)<49)legacy=true;
+ if(/Android\s+[234]\./.test(ua)&&/AppleWebKit/.test(ua))legacy=true;
+ var p=d.createElement("div");
+ if(p.style&&p.style.setProperty){p.style.setProperty("--k-probe","1");
+  if(p.style.getPropertyValue&&p.style.getPropertyValue("--k-probe")!=="1")legacy=true;}else{legacy=true;}
+ if(legacy){r.className=(r.className?r.className+" ":"")+"k-comp";w.KOMP_LEGACY=1;}
+}catch(e){}})(window,document);
+</script>
+
 </head>
 <body>
 <div class="wrap">

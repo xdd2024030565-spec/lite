@@ -31,6 +31,7 @@
    * 这是跨域时唯一可靠的方式（cf-ray 响应头默认不对 JS 暴露）。
    * 其余为兜底：能连通即可，但拿不到节点名。 */
   var TARGETS = window.CF_BUBBLE_TARGETS || [
+    { url: '/cfnode', name: '同源', node: 1 },
     { url: 'https://vault-sync.yongjiu.ccwu.cc/cfnode', name: 'vault-sync', node: 1 },
     { url: 'https://nav.yongjiu.ccwu.cc/health', name: 'nav', node: 0 },
     { url: 'https://reader.yongjiu.ccwu.cc/reader/list', name: 'reader', node: 0 }
@@ -66,7 +67,7 @@
   }
 
   /* ---------------- 探测 ---------------- */
-  var state = { colo: '', ip: '', ms: 0, host: '', ok: false, busy: false, idx: 0 };
+  var state = { colo: '', ip: '', ms: 0, host: '', ok: false, busy: false, idx: 0, tried: 0, lastStatus: -1 };
 
   function probe(cb) {
     var t = TARGETS[state.idx % TARGETS.length];
@@ -92,6 +93,9 @@
       state.ip = ip || '';
       state.ms = ms || 0;
       state.host = t.name || '';
+      /* 记录「全部入口都失败」这件事：用来在提示里区分真断网与跨域拦截 */
+      state.tried = TARGETS.length;
+      if (!ok) state.lastStatus = 0;
       if (cb) cb();
     }
     function probeRetry(next) {
@@ -125,8 +129,12 @@
           if (j && j.colo) colo = String(j.colo).toUpperCase();
         } catch (e) {}
       }
-      /* 只要有响应就算通（即使业务码是 404/401，链路也是好的） */
-      if (colo || (x.status > 0 && x.status < 500)) finish(true, colo, '', ms);
+      /* 判定「通」：拿到 colo，或拿到 2xx/3xx/401 的响应。
+       * 注意 404 不算通 —— 静态站上的同源入口（如 /cfnode）必然 404，
+       * 但 Cloudflare 照样回 cf-ray，旧的宽松判定会把「路径不存在」误报成
+       * 「网络已连接」，正好掩盖掉真实故障。 */
+      var httpOk = (x.status >= 200 && x.status < 400) || x.status === 401;
+      if (colo || httpOk) finish(true, colo, '', ms);
       else finish(false, '', '', ms);
     };
     timer = setTimeout(function () {
@@ -190,6 +198,17 @@
       if (state.host) lines.push('探测入口：' + state.host);
     } else {
       lines.push('当前网络访问 Cloudflare 失败');
+      /* 关键区分：所有入口都失败，有两种完全不同的原因，用户没法自己分辨。
+       * ① 真断网 / 运营商阻断 —— 页面的静态文件也是从这里拉的，能打开页面就说明不是这个。
+       * ② 页面能打开但接口全挂 —— 典型是后端 Worker 的 CORS 白名单没收录本站域名，
+       *    浏览器把 XHR/fetch 全拦了（curl 测不出来，因为 curl 不校 CORS）。
+       * ② 以前被当成「网络问题」查了很久，这里直接点出来，省得再走弯路。 */
+      if (state.tried > 0 && state.lastStatus === 0) {
+        lines.push('');
+        lines.push('页面本身能打开，说明网络是通的。');
+        lines.push('更可能是后端域名没把本站加进 CORS 白名单');
+        lines.push('（本站：' + location.host + '）');
+      }
     }
     lines.push('');
     lines.push('点击：刷新节点信息');

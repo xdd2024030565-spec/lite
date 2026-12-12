@@ -225,7 +225,31 @@ body.reading #topMsg{position:fixed;left:10px;right:10px;top:62px;bottom:auto;z-
  .bcover{width:70px;padding-left:12px}
  .bc{width:48px;height:64px;line-height:64px;font-size:20px}
 }
+
+/* ===== 老内核兜底（kernel compat）=====
+ * lite 三页的 var(--x) 全部带 fallback，色板本身不会塌；
+ * 这里只补「老内核把整条含 var() 的声明丢弃」时的视觉底线，
+ * 并保证表单控件字号 >=16px（否则 Android 聚焦输入框会自动放大）。
+ * .k-comp 标记由 <head> 里的内联探测脚本打上。
+ */
+html.k-comp body{-webkit-text-size-adjust:100%}
+html.k-comp *{-webkit-tap-highlight-color:transparent;-webkit-box-sizing:border-box;box-sizing:border-box}
+html.k-comp input,html.k-comp textarea,html.k-comp select{font-family:inherit;font-size:16px;line-height:1.5}
+html.k-comp a{word-break:break-all}
 </style>
+<script type="text/javascript">
+/* 老内核探测：在所有样式生效前给 <html> 打 k-comp 标记（纯 ES5，失败也不影响页面） */
+(function(w,d){try{
+ var r=d.documentElement,ua=(w.navigator&&w.navigator.userAgent)||"",legacy=false;
+ var m=/(?:Chrome|Chromium|CriOS)\/(\d+)/.exec(ua);if(m&&parseInt(m[1],10)<49)legacy=true;
+ if(/Android\s+[234]\./.test(ua)&&/AppleWebKit/.test(ua))legacy=true;
+ var p=d.createElement("div");
+ if(p.style&&p.style.setProperty){p.style.setProperty("--k-probe","1");
+  if(p.style.getPropertyValue&&p.style.getPropertyValue("--k-probe")!=="1")legacy=true;}else{legacy=true;}
+ if(legacy){r.className=(r.className?r.className+" ":"")+"k-comp";w.KOMP_LEGACY=1;}
+}catch(e){}})(window,document);
+</script>
+
 </head>
 <body>
 <div class="wrap">
@@ -1092,8 +1116,24 @@ function proxyFetch(url,cb,timeoutMs,req){
    fin(new Error('抓取超时'));            /* 先标记完成，再 abort，避免 abort 触发的 status=0 覆盖真实原因 */
    try{x.abort();}catch(e){}
   },timeoutMs||25000);
+  /* 网络层失败（DNS/断网/CORS 被拦）不会走 onreadystatechange，
+   * 只会在 onerror 里给一个「无信息」的 status=0。以前这里没有 onerror，
+   * 用户看到的就是「点了没反应 / 一直转圈，像是阅读器不刷新」——
+   * 必须把「页面能打开但接口被拦」和「真断网」在提示里分开说清楚。 */
+  x.onerror=function(){ fin(new Error(netErrHint())); };
+  x.ontimeout=function(){ fin(new Error('抓取超时')); };
   x.send();
  }catch(e){fin(e);}
+}
+
+/* 把「浏览器层失败」翻译成用户能据此行动的提示。
+ * 判据：本页是从 CDN 静态加载的，页面既然能打开，说明基础网络是通的；
+ * 此时 XHR 全失败，最常见的原因是代理 Worker 的 CORS 白名单没收录本站域名。 */
+function netErrHint(){
+ var h='连不上抓取服务';
+ try{ h+='（本站 '+location.host+'）'; }catch(e){}
+ return h+'。若网页本身能打开，多半是跨域白名单没放行本站，'+
+        '而不是网络断了 —— 把本站域名加进 reader 服务的 CORS 白名单即可。';
 }
 
 var _srFrame=null;
@@ -1788,7 +1828,9 @@ if(typeof rdFindOpen==='function'){}
 function rdFindOpen(){
  if(!CONTENT){msg('当前没有正文');return;}
  var p=$('rdFind');if(!p)return;
- p.classList.add('show');
+ /* 老内核没有 classList：退回到 className 拼接（原写法在 Chromium<49 会抛错，整个面板打不开） */
+ if(p.classList&&p.classList.add){p.classList.add('show');}
+ else{var _pc=' '+p.className+' ';if(_pc.indexOf(' show ')<0)p.className=(p.className?p.className+' ':'')+'show';}
  var m=$('rdMask');if(m)m.className='rd-mask show';
  RD_DRAW='find';
  setTimeout(function(){var q=$('rdFindQ');if(q){q.focus();}},120);
