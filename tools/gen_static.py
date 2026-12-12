@@ -88,8 +88,8 @@ def card(x, cat_name):
 
 
 def fav(u):
-    return ('https://www.google.com/s2/favicons?domain='
-            + urllib.parse.quote(get_domain(u)) + '&sz=64')
+    # 静态快照只用单一源（运行时 JS 会覆盖成多源级联）；favicon.im 覆盖率最好
+    return 'https://favicon.im/' + urllib.parse.quote(get_domain(u)) + '?larger=true'
 
 
 def stack(items):
