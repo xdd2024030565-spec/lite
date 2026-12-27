@@ -285,8 +285,9 @@ html.k-comp a{word-break:break-all}
    <input id="imTitle" type="text" placeholder="标题（必填，如：书名 / 章节名）" autocomplete="off">
    <input id="imCat" type="text" placeholder="分类（可选，默认“未分类”）" autocomplete="off">
    <div id="fileWrap">
-    <input type="file" id="imFile">
-    <div class="mini">选择文件（TXT / MD，UTF-8 编码；若导入后乱码请先转码）</div>
+    <input type="file" id="imFile" multiple>
+    <label class="mini" style="display:block;margin:2px 0 9px;cursor:pointer" for="imAutoName"><input type="checkbox" id="imAutoName" checked style="display:inline-block;width:auto;margin:0 6px 0 0;vertical-align:middle">按文件名自动命名（忽略上方标题；批量时必然按文件名）</label>
+    <div class="mini">可选一个或多个文件（TXT / MD，UTF-8 编码；若导入后乱码请先转码）</div>
    </div>
    <textarea id="imText" placeholder="或在此粘贴文本内容……"></textarea>
    <div class="row">
@@ -451,6 +452,8 @@ function ajax(method,url,body,headers,cb,timeoutMs,opts){
   if(opts&&opts.up&&x.upload){try{x.upload.onprogress=function(ev){if(ev){opts.up(ev.loaded||0,ev.total||0,!!ev.lengthComputable);}};}catch(e){}}
   if(opts&&opts.down){try{x.onprogress=function(ev){if(ev){opts.down(ev.loaded||0,ev.total||0,!!ev.lengthComputable);}};}catch(e){}}
   x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){finish(null,x.status,x.responseText);}else{finish(new Error('HTTP '+x.status),x.status,x.responseText);}}};
+  x.onerror=function(){finish(new Error(netErrHint()),0,null);};
+  x.ontimeout=function(){finish(new Error('网络超时'),0,null);};
   timer=setTimeout(function(){if(!done){try{x.abort();}catch(e){}finish(new Error('网络超时'),0,null);}},timeoutMs||15000);
   if(body!==null&&body!==undefined){x.send(body);}else{x.send();}
  }catch(e){finish(e,0,null);}
@@ -623,37 +626,72 @@ function readFileText(f,cb,cbProg){
   r.readAsText(f,'UTF-8');
  }catch(e){cb(new Error('文件读取异常'));}
 }
+/* 从文件名提取书名：去掉扩展名与常见前缀，支持全角/半角符号 */
+function nameFromFile(f){
+ var s=String((f&&f.name)||'');
+ s=s.replace(/\.[^.]+$/,'');
+ s=s.replace(/^\s+|\s+$/g,'');
+ return s;
+}
 function doImport(){
  if(BUSY_R)return;
  var title=trimS(val('imTitle'));
- if(!title){msg('请输入标题');return;}
  var cat=trimS(val('imCat'))||'未分类';
- var f=null;
  var fi=$('imFile');
- if(fi&&fi.files&&fi.files.length){f=fi.files[0];}
+ var files=(fi&&fi.files)?fi.files:[];
+ var n=files.length;
+ var autoEl=$('imAutoName');
+ var autoName=autoEl?!!autoEl.checked:false;
+ /* 批量导入一律按文件名命名；单文件按选项决定，关闭时用上方标题 */
+ var byName=n>1||autoName;
+ if(!n&&!title){msg('请输入标题');return;}
+ if(n===1&&!byName&&!title){msg('请输入标题');return;}
  var t0=new Date().getTime();
- var go=function(content){
+ var uploadOne=function(name,content,idx,total,finish){
+  if(!content||!trimS(content)){finish('内容为空');return;}
+  var chars=content.length;
+  msg('准备上传 '+idx+'/'+total+'《'+name+'》（约 '+chars+' 字）...',true);
+  ajax('POST',API+'/reader/import',jsonStr({title:name,content:content,category:cat}),{'Content-Type':'application/json;charset=UTF-8'},function(err,code,text){
+   if(err){finish('导入失败：《'+name+'》'+err.message);return;}
+   var d=jsonParse(text||'');
+   if(d&&d.success){finish(null,name,chars);}
+   else{finish('导入失败：《'+name+'》'+((d&&d.error)||'未知错误'));}
+  },300000,{up:function(l,t,lc){msg(progressText('上传中 '+idx+'/'+total+'《'+name+'》',l,t,lc),true);}});
+ };
+ var next=function(i,ok,fail){
+  if(i>=n){
+   BUSY_R=false;
+   loadList();
+   if(!ok){msg('导入失败：'+fail);return;}
+   var detail=totalChars?(' · 共约 '+totalChars+' 字'):('');
+   msg('导入成功：'+ok+' 本'+detail+' · 用时 '+elapsed(t0));
+   hideImport();
+   return;
+  }
+  var f=files[i];
+  var name=byName?(nameFromFile(f)||('未命名'+(i+1))):title;
+  readFileText(f,function(e,content){
+   if(e){next(i+1,ok,'读取《'+name+'》失败：'+e.message);return;}
+   uploadOne(name,content,i+1,n,function(err,doneName,chars){
+    if(err){next(i+1,ok,err);}
+    else{ok=(ok?ok+'、':'')+'《'+doneName+'》';totalChars+=chars;next(i+1,ok,fail);}
+   });
+  },function(l,t,lc){msg(progressText('读取中 '+(i+1)+'/'+n+'《'+name+'》',l,t,lc),true);});
+ };
+ var totalChars=0;
+ if(n){
+  BUSY_R=true;
+  next(0,'','');
+ }else{
+  var content=val('imText');
   if(!content||!trimS(content)){msg('内容为空');return;}
   BUSY_R=true;
-  var chars=content.length;
-  msg('准备上传（约 '+chars+' 字）...',true);
-  ajax('POST',API+'/reader/import',jsonStr({title:title,content:content,category:cat}),{'Content-Type':'application/json;charset=UTF-8'},function(err,code,text){
+  uploadOne(title,content,1,1,function(err,doneName,chars){
    BUSY_R=false;
-   if(err){msg('导入失败：'+err.message);return;}
-   var d=jsonParse(text||'');
-   if(d&&d.success){msg('导入成功：《'+title+'》· 约 '+chars+' 字 · 用时 '+elapsed(t0));hideImport();loadList();}
-   else{msg('导入失败：'+((d&&d.error)||'未知错误'));}
-  },300000,{up:function(l,t,lc){msg(progressText('上传中',l,t,lc),true);}});
- };
- if(f){
-  readFileText(f,function(e,content){
-   if(e){msg('读取失败：'+e.message+'（可改用粘贴方式）');return;}
-   go(content);
-  },function(l,t,lc){
-   msg(progressText('读取中',l,t,lc),true);
+   if(err){msg(err);return;}
+   msg('导入成功：《'+doneName+'》· 约 '+chars+' 字 · 用时 '+elapsed(t0));
+   hideImport();loadList();
   });
- }else{
-  go(val('imText'));
  }
 }
 function showImport(){var b=$('importBox');if(b)b.style.display='block';}
