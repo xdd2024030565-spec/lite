@@ -149,10 +149,10 @@
   function injectStyle() {
     if ($('__cfb_style')) return;
     var css = [
-      '#__cfb{position:fixed;z-index:2147483000;width:52px;height:52px;border-radius:50%;',
+      '#__cfb{position:fixed;z-index:2147483000;width:52px;height:52px;border-radius:0;',
       'background:rgba(0,102,204,.92);color:#fff;display:flex;align-items:center;justify-content:center;',
       'flex-direction:column;font-size:11px;line-height:1.15;cursor:pointer;user-select:none;',
-      '-webkit-user-select:none;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.3);',
+      '-webkit-user-select:none;touch-action:none;box-shadow:none;',
       'font-family:-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif;',
       'transition:opacity .18s,transform .18s;overflow:hidden;text-align:center}',
       '#__cfb.edge{opacity:.28}',
@@ -162,7 +162,7 @@
       '#__cfb .c{font-size:12px;font-weight:700;letter-spacing:.3px}',
       '#__cfb .m{font-size:9px;opacity:.85}',
       '#__cfb_tip{position:fixed;z-index:2147483001;background:rgba(0,0,0,.86);color:#fff;',
-      'padding:6px 10px;border-radius:6px;font-size:12px;line-height:1.5;white-space:pre;',
+      'padding:6px 10px;border-radius:0;font-size:12px;line-height:1.5;white-space:pre;',
       'pointer-events:none;display:none;max-width:70vw;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif}'
     ].join('');
     var s = document.createElement('style');
@@ -182,7 +182,7 @@
       c = state.colo || 'CF';
       m = state.ms > 0 ? (state.ms + 'ms') : '正常';
     } else {
-      c = '✕'; m = '不可用'; cls = ' bad';
+      c = 'x'; m = '不可用'; cls = ' bad';
     }
     el.className = cls.replace(/^\s+/, '');
     el.innerHTML = '<div class="c">' + c + '</div><div class="m">' + m + '</div>';

@@ -17,13 +17,13 @@ body.theme-dark .top{border-color:#e6e6e6}
 .tag{font-size:.75em;color:#888;margin-left:8px}
 .bar{padding:12px 0 4px;border-bottom:1px solid #eeeeee}
 body.theme-dark .bar{border-color:#2e2e2e}
-.btn{display:inline-block;padding:10px 16px;font-size:1em;border:1px solid #999999;border-radius:6px;background:#f2f2f2;color:#111111;cursor:pointer;margin:0 8px 8px 0;line-height:1.2}
+.btn{display:inline-block;padding:10px 16px;font-size:1em;border:1px solid #999999;border-radius:0;background:#f2f2f2;color:#111111;cursor:pointer;margin:0 8px 8px 0;line-height:1.2}
 body.theme-dark .btn{background:#232323;color:#e6e6e6;border-color:#666666}
 .btn.primary{background:#0066cc;border-color:#0066cc;color:#ffffff}
-input[type=text],input[type=file],select,textarea{display:block;width:100%;box-sizing:border-box;-webkit-box-sizing:border-box;padding:11px 12px;font-size:1em;border:1px solid #999999;border-radius:6px;background:#ffffff;color:#111111;margin:0 0 8px}
+input[type=text],input[type=file],select,textarea{display:block;width:100%;box-sizing:border-box;-webkit-box-sizing:border-box;padding:11px 12px;font-size:1em;border:1px solid #999999;border-radius:0;background:#ffffff;color:#111111;margin:0 0 8px}
 body.theme-dark input[type=text],body.theme-dark select,body.theme-dark textarea{background:#1b1b1b;color:#e6e6e6;border-color:#666666}
 textarea{height:130px;font-family:inherit;font-size:.95em}
-.box{border:1px solid #bbbbbb;border-radius:8px;padding:12px;margin:12px 0;background:#fafafa;display:none}
+.box{border:1px solid #bbbbbb;border-radius:0;padding:12px;margin:12px 0;background:#fafafa;display:none}
 body.theme-dark .box{background:#161616;border-color:#444444}
 .box-title{font-weight:bold;margin-bottom:8px}
 .row{margin-top:6px}
@@ -31,7 +31,7 @@ body.theme-dark .box{background:#161616;border-color:#444444}
 body.theme-dark .doc{border-color:#2e2e2e}
 .doc .t{display:block;font-size:1.12em;font-weight:bold;padding:2px 0;word-break:break-all}
 .doc .m{font-size:.82em;color:#888888;margin-top:2px;word-break:break-all}
-.msg{display:none;margin:8px 0;padding:10px 12px;border:1px solid #d9a300;border-radius:6px;background:#fff8e1;font-size:.92em}
+.msg{display:none;margin:8px 0;padding:10px 12px;border:1px solid #d9a300;border-radius:0;background:#fff8e1;font-size:.92em}
 body.theme-dark .msg{background:#2a2410;border-color:#8a6d00}
 .empty{padding:40px 10px;text-align:center;color:#999999}
 .foot{margin:28px 0;padding-bottom:40px;text-align:center;font-size:.8em;color:#999999}
@@ -94,18 +94,18 @@ body.theme-dark .rd-foot{background:rgba(255,255,255,.07);border-color:rgba(255,
 .rd-fp{display:table-cell;vertical-align:middle;text-align:center;font-size:13px;opacity:.72;
  cursor:pointer;line-height:1.25}
 .rd-nav{display:inline-block;min-width:56px;height:42px;line-height:40px;font-size:20px;padding:0 6px;
- background:transparent;border:1px solid rgba(0,0,0,.18);border-radius:11px;color:inherit;cursor:pointer;
+ background:transparent;border:1px solid rgba(0,0,0,.18);border-radius:0;color:inherit;cursor:pointer;
  font-family:inherit;vertical-align:middle;-webkit-tap-highlight-color:transparent}
 body.theme-dark .rd-nav{border-color:rgba(255,255,255,.22)}
 .rd-nav:active{background:rgba(0,0,0,.1)}
 .rd-nav[disabled]{opacity:.28}
 .rd-slide{position:absolute;left:0;right:0;bottom:100%;padding:10px 14px 12px;
  background:rgba(253,253,251,.98);border-top:1px solid rgba(0,0,0,.09);
- visibility:hidden;transform:translateY(8px);-webkit-transform:translateY(8px);opacity:0;
- transition:transform .18s ease-out,opacity .18s ease-out,visibility .18s ease-out;
- -webkit-transition:-webkit-transform .18s ease-out,opacity .18s ease-out,visibility .18s ease-out}
+ visibility:hidden;opacity:0;
+ transition:none;
+ -webkit-transition:none}
 body.theme-dark .rd-slide{background:rgba(18,18,18,.98);border-color:rgba(255,255,255,.12)}
-.rd-foot.open .rd-slide{visibility:visible;transform:translateY(0);-webkit-transform:translateY(0);opacity:1}
+.rd-foot.open .rd-slide{visibility:visible;opacity:1}
 .rd-slide input[type=range]{display:block;width:100%;margin:0;padding:0}
 .rd-rail{position:absolute;right:0;top:50%;margin-top:-34px;width:18px;height:68px;z-index:3;
  display:none;line-height:68px;text-align:center;font-size:15px;cursor:pointer;
@@ -114,15 +114,15 @@ body.theme-dark .rd-rail{color:rgba(255,255,255,.35)}
 .rd-rail.show{display:block}
 /* 亮度遮罩 */
 .rd-menu{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;background:#ffffff;color:#111111;
- border-radius:14px 14px 0 0;box-shadow:0 -3px 16px rgba(0,0,0,.22);padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+ border-radius:0;box-shadow:none;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
 body.theme-dark .rd-menu{background:#151515;color:#e6e6e6}
 .rd-menu.show{display:block}
 .rd-mcenter{text-align:center;padding:0 4px}
-.rd-mbig{width:64px;height:64px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:#ffffff;
+.rd-mbig{width:64px;height:64px;border-radius:0;border:1px solid rgba(0,0,0,.18);background:#ffffff;
  color:#111111;font-size:26px;line-height:60px;cursor:pointer;font-family:inherit;padding:0;
- box-shadow:0 2px 8px rgba(0,0,0,.15);-webkit-tap-highlight-color:transparent}
+ box-shadow:none;-webkit-tap-highlight-color:transparent}
 body.theme-dark .rd-mbig{background:#1e1e1e;color:#e6e6e6;border-color:rgba(255,255,255,.2)}
-.rd-mbig:active{transform:scale(.94)}
+.rd-mbig:active{background:rgba(0,0,0,.06)}
 .rd-hint{position:absolute;top:50%;margin-top:-16px;z-index:4;width:30px;height:32px;line-height:32px;text-align:center;
  font-size:16px;color:rgba(0,0,0,.28);pointer-events:none;display:none}
 body.theme-dark .rd-hint{color:rgba(255,255,255,.32)}
@@ -131,13 +131,13 @@ body.theme-dark .rd-hint{color:rgba(255,255,255,.32)}
 .rd-mgrid{display:table;width:100%;table-layout:fixed}
 .rd-mc{display:table-cell;text-align:center;padding:0 4px}
 .rd-mbtn{display:block;width:100%;padding:14px 4px;font-size:14px;line-height:1.3;background:rgba(0,0,0,.05);
- border:1px solid rgba(0,0,0,.14);border-radius:10px;color:inherit;cursor:pointer;font-family:inherit;
+ border:1px solid rgba(0,0,0,.14);border-radius:0;color:inherit;cursor:pointer;font-family:inherit;
  -webkit-tap-highlight-color:transparent}
 body.theme-dark .rd-mbtn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
 .rd-mbtn:active{background:rgba(0,102,204,.18)}
 .rd-mbtn .ic{display:block;font-size:20px;margin-bottom:2px}
 .rd-mdone{margin-top:10px;width:100%;padding:12px;font-size:15px;background:transparent;border:1px solid rgba(0,0,0,.18);
- border-radius:10px;color:inherit;cursor:pointer;font-family:inherit}
+ border-radius:0;color:inherit;cursor:pointer;font-family:inherit}
 body.theme-dark .rd-mdone{border-color:rgba(255,255,255,.2)}
 /* 亮度遮罩 */
 .rd-dim{position:fixed;left:0;top:0;right:0;bottom:0;background:#000000;opacity:0;
@@ -146,7 +146,7 @@ body.theme-dark .rd-mdone{border-color:rgba(255,255,255,.2)}
 .rd-mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:70;display:none}
 .rd-mask.show{display:block}
 .rd-toc{position:fixed;right:0;top:0;bottom:0;width:86%;max-width:420px;z-index:80;display:none;
- background:#ffffff;color:#111111;box-shadow:-3px 0 14px rgba(0,0,0,.22);overflow:hidden}
+ background:#ffffff;color:#111111;box-shadow:none;overflow:hidden}
 body.theme-dark .rd-toc{background:#151515;color:#e6e6e6}
 .rd-toc.show{display:block}
 .rd-dh{height:48px;line-height:48px;padding:0 12px;border-bottom:1px solid rgba(0,0,0,.1);
@@ -162,7 +162,7 @@ body.theme-dark .rd-ti{border-color:rgba(255,255,255,.08);color:#7db2ff}
 .rd-ti.on{background:rgba(0,102,204,.12);font-weight:bold}
 .rd-ti .pg{float:right;font-size:12px;opacity:.55;margin-left:8px;font-weight:normal}
 .rd-set{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:#ffffff;color:#111111;
- border-radius:14px 14px 0 0;box-shadow:0 -3px 16px rgba(0,0,0,.22);overflow:hidden;max-height:82%}
+ border-radius:0;box-shadow:none;overflow:hidden;max-height:82%}
 body.theme-dark .rd-set{background:#151515;color:#e6e6e6}
 .rd-set.show{display:block}
 .rd-sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px 20px;max-height:70vh}
@@ -172,18 +172,18 @@ body.theme-dark .rd-set{background:#151515;color:#e6e6e6}
 .rd-lab .v{opacity:.6;font-size:12px;margin-left:6px}
 .seg{display:block;font-size:0;line-height:0}
 .sg{display:inline-block;font-size:13px;line-height:1.15;padding:8px 13px;margin:0 7px 7px 0;
- border:1px solid rgba(0,0,0,.2);border-radius:9px;background:rgba(0,0,0,.04);color:inherit;
+ border:1px solid rgba(0,0,0,.2);border-radius:0;background:rgba(0,0,0,.04);color:inherit;
  cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 body.theme-dark .sg{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
 .sg.on{background:#0066cc;border-color:#0066cc;color:#ffffff}
 /* 阅读时提示条浮起 */
-body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:0;box-shadow:none}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="top">
-  <span class="site">📖 阅读器</span>
+  <span class="site">阅读器</span>
   <span class="tag">兼容版</span>
  </div>
  <div class="msg" id="topMsg"></div>
@@ -192,8 +192,8 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
    <button class="btn" id="btnImport" type="button">导入文档</button>
    <button class="btn" id="btnTrash" type="button">回收站</button>
    <button class="btn" id="btnReload" type="button">刷新</button>
-   <button class="btn" id="btnSource" type="button">🌐 书源</button>
-   <button class="btn" id="btnLibSet" type="button">⚙ 阅读设置</button>
+   <button class="btn" id="btnSource" type="button">书源</button>
+   <button class="btn" id="btnLibSet" type="button">阅读设置</button>
   </div>
   <div class="box" id="importBox">
    <div class="box-title">导入文档</div>
@@ -204,7 +204,7 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
     <label class="mini" style="display:block;margin:2px 0 9px;cursor:pointer" for="imAutoName"><input type="checkbox" id="imAutoName" checked style="display:inline-block;width:auto;margin:0 6px 0 0;vertical-align:middle">按文件名自动命名（忽略上方标题；批量时必然按文件名）</label>
     <div class="mini">可选一个或多个文件（TXT / MD，UTF-8 编码；若导入后乱码请先转码）</div>
    </div>
-   <textarea id="imText" placeholder="或在此粘贴文本内容……"></textarea>
+   <textarea id="imText" placeholder="或在此粘贴文本内容..."></textarea>
    <div class="row">
     <button class="btn primary" id="btnDoImport" type="button">开始导入</button>
     <button class="btn" id="btnImportCancel" type="button">取消</button>
@@ -214,52 +214,52 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
  </div>
   <div class="rd" id="vRead" style="display:none">
    <div class="rd-top" id="rdTop">
-    <button class="rd-tb" id="btnBack" type="button">« 书库</button>
+    <button class="rd-tb" id="btnBack" type="button">< 书库</button>
     <span class="rd-tt" id="rdTitle"></span>
-    <button class="rd-tb r" id="btnSet" type="button">⚙</button>
+    <button class="rd-tb r" id="btnSet" type="button">设置</button>
     <button class="rd-tb r" id="btnToc" type="button">目录</button>
    </div>
    <div class="rd-stage" id="rdStage"><div class="rd-clip" id="rdClip"><div class="rd-flow" id="rdFlow"></div></div></div>
    <div class="rd-dim" id="rdDim"></div>
    <div class="rd-foot" id="rdFoot">
     <div class="rd-fi">
-     <div class="rd-fc"><button class="rd-nav" id="btnPrev" type="button" title="上一页">‹</button></div>
+     <div class="rd-fc"><button class="rd-nav" id="btnPrev" type="button" title="上一页"><</button></div>
      <div class="rd-fp" id="rdProgWrap"><span id="rdProg">1 / 1</span></div>
-     <div class="rd-fc r"><button class="rd-nav" id="btnNext" type="button" title="下一页">›</button></div>
+     <div class="rd-fc r"><button class="rd-nav" id="btnNext" type="button" title="下一页">></button></div>
     </div>
     <div class="rd-slide"><input type="range" id="rdRange" min="1" max="1" value="1"></div>
    </div>
-   <div class="rd-rail" id="rdRail">⋮</div>
-   <div class="rd-hint l" id="hintL">‹</div>
-   <div class="rd-hint r" id="hintR">›</div>
+   <div class="rd-rail" id="rdRail">::</div>
+   <div class="rd-hint l" id="hintL"><</div>
+   <div class="rd-hint r" id="hintR">></div>
   </div>
   <div class="rd-mask" id="rdMask"></div>
   <div class="rd-toc" id="rdToc">
-   <div class="rd-dh"><span id="rdTocTitle">目录</span><button class="rd-tb r" id="btnTocClose" type="button">✕</button></div>
+   <div class="rd-dh"><span id="rdTocTitle">目录</span><button class="rd-tb r" id="btnTocClose" type="button">x</button></div>
    <div class="rd-tcw"><input id="rdTocQ" type="text" placeholder="搜索章节标题" autocomplete="off"></div>
    <div class="rd-tcl" id="rdTocList"></div>
   </div>
   <div class="rd-set" id="rdSet">
-   <div class="rd-dh"><span>阅读设置</span><button class="rd-tb r" id="btnSetClose" type="button">✕</button></div>
+   <div class="rd-dh"><span>阅读设置</span><button class="rd-tb r" id="btnSetClose" type="button">x</button></div>
    <div class="rd-sbody" id="rdSetBody"></div>
   </div>
   <div class="rd-menu" id="rdMenu">
    <div class="rd-mgrid">
-    <div class="rd-mc"><button class="rd-nav" id="mPrev" type="button" style="height:64px;line-height:62px;font-size:26px;width:100%">‹</button></div>
-    <div class="rd-mcenter"><button class="rd-mbig" id="mCenter" type="button" aria-label="收起菜单">✓</button></div>
-    <div class="rd-mc"><button class="rd-nav" id="mNext" type="button" style="height:64px;line-height:62px;font-size:26px;width:100%">›</button></div>
+    <div class="rd-mc"><button class="rd-nav" id="mPrev" type="button" style="height:64px;line-height:62px;font-size:26px;width:100%"><</button></div>
+    <div class="rd-mcenter"><button class="rd-mbig" id="mCenter" type="button" aria-label="收起菜单">ok</button></div>
+    <div class="rd-mc"><button class="rd-nav" id="mNext" type="button" style="height:64px;line-height:62px;font-size:26px;width:100%">></button></div>
    </div>
   </div>
  <div id="vTrash" style="display:none">
   <div class="bar">
-   <button class="btn" id="btnBack2" type="button">« 返回书库</button>
+   <button class="btn" id="btnBack2" type="button">< 返回书库</button>
    <button class="btn" id="btnEmpty" type="button">清空回收站</button>
   </div>
   <div id="trashList"></div>
  </div>
  <div id="vSource" style="display:none">
   <div class="bar">
-   <button class="btn" id="btnSrcBack" type="button">« 书库</button>
+   <button class="btn" id="btnSrcBack" type="button">< 书库</button>
    <button class="btn" id="btnSrcMgr" type="button">书源管理</button>
   </div>
   <div class="box" id="srcMgrBox">
@@ -281,24 +281,24 @@ body.reading #topMsg{position:fixed;left:8px;right:8px;top:8px;z-index:9;margin:
   <div id="srcResults"></div>
   <div id="srcTocPane" style="display:none">
    <div class="bar">
-    <button class="btn" id="btnTocBack" type="button">« 返回结果</button>
+    <button class="btn" id="btnTocBack" type="button">< 返回结果</button>
     <span class="mini" id="srcBookTitle"></span>
    </div>
    <div id="srcTocList"></div>
   </div>
   <div class="rd" id="srcReadPane" style="display:none">
    <div class="rd-top show" id="srcTop">
-    <button class="rd-tb" id="btnRdBack" type="button">« 目录</button>
+    <button class="rd-tb" id="btnRdBack" type="button">< 目录</button>
     <span class="rd-tt" id="srcChapTitle"></span>
-    <button class="rd-tb r" id="btnRdNext" type="button">下一章 »</button>
-    <button class="rd-tb r" id="btnRdPrev" type="button">« 上一章</button>
+    <button class="rd-tb r" id="btnRdNext" type="button">下一章 ></button>
+    <button class="rd-tb r" id="btnRdPrev" type="button">< 上一章</button>
    </div>
    <div class="rd-stage" id="srcStage"><div class="rd-clip" id="srcClip"><div class="rd-flow" id="srcFlow"></div></div></div>
    <div class="rd-foot" id="srcFoot">
     <div class="rd-fi">
-     <div class="rd-fc"><button class="rd-nav" id="btnRdPrev2" type="button" title="上一页">‹</button></div>
+     <div class="rd-fc"><button class="rd-nav" id="btnRdPrev2" type="button" title="上一页"><</button></div>
      <div class="rd-fp" id="srcProgWrap"><span id="srcProg">1 / 1</span></div>
-     <div class="rd-fc r"><button class="rd-nav" id="btnRdNext2" type="button" title="下一页">›</button></div>
+     <div class="rd-fc r"><button class="rd-nav" id="btnRdNext2" type="button" title="下一页">></button></div>
     </div>
    </div>
   </div>
@@ -1578,8 +1578,8 @@ function rdSetRender(){
    continue;
   }
   h+='<div class="rd-row"><div class="rd-lab">'+esc(d[2])+'<span class="v">'+esc(String(RD_CFG[d[1]]))+'</span></div><div class="seg">';
-  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',-1)">−</button>';
-  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',1)">＋</button>';
+  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',-1)">-</button>';
+  h+='<button type="button" class="sg" onclick="rdNum(\''+attr(d[1])+'\',1)">+</button>';
   h+='</div></div>';
  }
  h+='<div class="rd-grp">其它</div>';
