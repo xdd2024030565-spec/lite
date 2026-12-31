@@ -236,6 +236,46 @@ html.k-comp body{-webkit-text-size-adjust:100%}
 html.k-comp *{-webkit-tap-highlight-color:transparent;-webkit-box-sizing:border-box;box-sizing:border-box}
 html.k-comp input,html.k-comp textarea,html.k-comp select{font-family:inherit;font-size:16px;line-height:1.5}
 html.k-comp a{word-break:break-all}
+
+/* ===== 画廊主题（黑白留白，默认）+ 通用九宫格书架（任何主题可用） ===== */
+body.rd-th-gallery{--rd-bg:#ffffff;--rd-fg:#111111;--rd-card:#ffffff;--rd-panel:#ffffff;--rd-input:#ffffff;--rd-line:rgba(0,0,0,.14);--rd-sub:#767676;--rd-accent:#111111;--rd-bar:rgba(255,255,255,.97);--rd-soft:rgba(0,0,0,.04);--rd-hl:rgba(0,0,0,.06);background:#ffffff;color:#111111}
+body.rd-th-gallery .rd{background:#ffffff}
+body.rd-th-gallery .rd-top,body.rd-th-gallery .rd-foot{background:#ffffff}
+body.rd-th-gallery .lib-h1{font-size:20px;font-weight:400;letter-spacing:.35em}
+body.rd-th-gallery .lib-head{padding-top:34px}
+body.rd-th-gallery a{color:#111111;border-bottom-color:rgba(0,0,0,.3)}
+/* 列表 / 九宫格切换按钮（纯 CSS 图标，无图片） */
+.vt{display:inline-block;margin-left:10px;vertical-align:top;border:1px solid rgba(0,0,0,.18);border-color:var(--rd-line,rgba(0,0,0,.18))}
+.vt-btn{display:inline-block;width:34px;height:30px;padding:0;border:0;border-radius:0;background:transparent;color:#999999;color:var(--rd-sub,#999999);cursor:pointer;vertical-align:top;-webkit-appearance:none;-webkit-tap-highlight-color:transparent}
+.vt-btn+.vt-btn{border-left:1px solid rgba(0,0,0,.14);border-left-color:var(--rd-line,rgba(0,0,0,.14))}
+.vt-btn.on{background:#111111;background:var(--rd-accent,#111111);color:#ffffff;color:var(--rd-bg,#ffffff)}
+.vt-ico{display:block;width:15px;margin:0 auto}
+.vt-list i{display:block;height:2px;margin:2.5px 0;background:currentColor}
+.vt-grid i{display:block;float:left;width:3.5px;height:3.5px;margin:0 2.25px 2.25px 0;background:currentColor}
+.vt-grid i:nth-child(3n){margin-right:0}
+/* 封面双标记：列表显示首字，网格显示竖排书名 */
+.bc-v,.bc-c{display:none}
+/* ===== 九宫格模式：同一套标记，CSS 决定排布，颜色跟随当前主题 ===== */
+body.lib-grid .lib-list{margin:18px -10px 0}
+body.lib-grid .lib-list:after{content:'';display:table;clear:both}
+body.lib-grid .book{display:block;float:left;width:50%;-webkit-box-sizing:border-box;box-sizing:border-box;position:relative;margin:0;padding:0 10px 30px;border-bottom:0;background:transparent}
+body.lib-grid .bcover{display:block;width:auto;padding:0}
+body.lib-grid .bc{position:relative;width:100%;height:0;padding-top:138%;overflow:hidden;background:#ffffff!important;background:var(--rd-card,#ffffff)!important;color:#111111!important;color:var(--rd-fg,#111111)!important;border:1px solid rgba(0,0,0,.14);border-color:var(--rd-line,rgba(0,0,0,.14));-webkit-box-sizing:border-box;box-sizing:border-box;box-shadow:none;font-family:Georgia,"Songti SC","Noto Serif SC","SimSun",serif}
+body.lib-grid .bc:after{content:'';position:absolute;left:50%;bottom:40px;width:28px;margin-left:-14px;border-top:1px solid rgba(0,0,0,.25);border-top-color:var(--rd-line,rgba(0,0,0,.25))}
+body.lib-grid .bc-i{display:none}
+body.lib-grid .bc-v{display:block;position:absolute;left:50%;top:34px;max-height:72%;overflow:hidden;-webkit-transform:translateX(-50%);transform:translateX(-50%);-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;font-size:19px;font-weight:400;line-height:1.5;letter-spacing:.22em;white-space:nowrap}
+body.lib-grid .bc-c{display:block;position:absolute;left:0;right:0;bottom:14px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.24em;text-align:center;color:#999999;color:var(--rd-sub,#999999)}
+body.lib-grid .bmain{display:block;padding:11px 2px 0}
+body.lib-grid .bt{font-size:14px;font-weight:400;letter-spacing:.04em;-webkit-line-clamp:1}
+body.lib-grid .bmeta{display:none}
+body.lib-grid .bprog{margin-top:7px}
+body.lib-grid .bpb .tr{height:2px;background:rgba(0,0,0,.1);background:var(--rd-soft,rgba(0,0,0,.1))}
+body.lib-grid .bpb .fl{height:2px;background:#111111;background:var(--rd-accent,#111111)}
+body.lib-grid .bpct{width:40px;font-size:10.5px}
+body.lib-grid .bmore{display:block;position:absolute;top:0;right:10px;width:32px}
+body.lib-grid .more{color:#bbbbbb;color:var(--rd-sub,#bbbbbb)}
+body.lib-grid .empty{float:none;width:auto}
+@media (min-width:560px){body.lib-grid .book{width:33.333%}}
 </style>
 <script type="text/javascript">
 /* 老内核探测：在所有样式生效前给 <html> 打 k-comp 标记（纯 ES5，失败也不影响页面） */
@@ -262,7 +302,7 @@ html.k-comp a{word-break:break-all}
   <header class="lib-head">
    <div class="lib-hrow">
     <h1 class="lib-h1">书架</h1>
-    <div class="lib-hbtn"><button class="lib-icon" id="btnHome" type="button" title="返回网址储存首页">[首页]</button><button class="lib-icon" id="btnReload" type="button">刷新</button></div>
+    <div class="lib-hbtn"><button class="lib-icon" id="btnHome" type="button" title="返回网址储存首页">[首页]</button><button class="lib-icon" id="btnReload" type="button">刷新</button><span class="vt" title="书架排布"><button class="vt-btn" id="btnViewList" type="button" title="列表排布"><span class="vt-ico vt-list"><i></i><i></i><i></i></span></button><button class="vt-btn" id="btnViewGrid" type="button" title="网格排布"><span class="vt-ico vt-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></span></div>
    </div>
    <div class="lib-sub" id="libStat">正在加载书库…</div>
   </header>
@@ -554,6 +594,17 @@ function libMenuAct(a){
  else if(a==='rename')renameDoc(id);
  else if(a==='delete')delDoc(id);
 }
+
+/* ===== 书架排布：列表 / 九宫格（通用，任何主题可用） ===== */
+var LIB_VIEW=(lsGet('rd_lib_view')==='list')?'list':'grid';
+function libApplyView(){
+ var b=document.body;
+ if(b){var cn=b.className.replace(/\s*\blib-(grid|list)\b/g,'');b.className=cn+' lib-'+LIB_VIEW;}
+ var bl=$('btnViewList'),bg=$('btnViewGrid');
+ if(bl)bl.className='vt-btn'+(LIB_VIEW==='list'?' on':'');
+ if(bg)bg.className='vt-btn'+(LIB_VIEW==='grid'?' on':'');
+}
+function libSetView(v){LIB_VIEW=(v==='list')?'list':'grid';lsSet('rd_lib_view',LIB_VIEW);libApplyView();}
 function renderLib(){
  var el=$('libList');if(!el)return;
  var all=libBooks(),cats=libCatList(all),arr=[],i;
@@ -603,7 +654,7 @@ function renderLib(){
   if(d.bookmarks&&d.bookmarks.length)meta+=' · 书签 '+d.bookmarks.length;
   var sid=attr(d.id);
   h+='<div class="book" onclick="openDoc(\''+sid+'\')">';
-  h+='<div class="bcover"><div class="bc" style="background:'+cv[0]+';color:'+cv[1]+'">'+esc(libInit(d.title||d.id))+'</div></div>';
+  h+='<div class="bcover"><div class="bc" style="background:'+cv[0]+';color:'+cv[1]+'"><span class="bc-i">'+esc(libInit(d.title||d.id))+'</span><span class="bc-v">'+esc(d.title||d.id)+'</span><span class="bc-c">'+esc(trimS(d.category||'')||'未分类')+'</span></div></div>';
   h+='<div class="bmain"><div class="bt">'+esc(d.title||d.id)+'</div><div class="bmeta">'+meta+'</div>';
   h+='<div class="bprog"><div class="bpb"><div class="tr"><div class="fl" style="width:'+p+'%"></div></div></div><div class="bpct">'+pt+'</div></div></div>';
   h+='<div class="bmore"><button class="more" type="button" onclick="libMenuOpen(\''+sid+'\',event)" title="更多操作">…</button></div>';
@@ -2405,6 +2456,9 @@ function bind(){
  on($('btnDoImport'),'click',doImport);
  on($('btnTrash'),'click',showTrash);
  on($('btnReload'),'click',function(){loadList();});
+ on($('btnViewList'),'click',function(){libSetView('list');});
+ on($('btnViewGrid'),'click',function(){libSetView('grid');});
+ libApplyView();
  on($('btnHome'),'click',goHome);
  on($('btnHome2'),'click',goHome);
  on($('btnBack'),'click',backToLib);
@@ -2466,7 +2520,7 @@ function init(){
  loadSources(false);
 }
 /* ===================== 阅读核心 v3（分段按屏分页） ===================== */
-var RD_CFG_DEF={s2t:0,cols:1,autoScroll:0,tts:0,tap:'lr',swipe:1,anim:'none',fs:18,lh:1.8,ls:0,pad:16,gap:2,ind:1,align:'justify',wide:0,font:'sys',theme:'paper',bright:100,hidemark:1,prog:'both'};
+var RD_CFG_DEF={s2t:0,cols:1,autoScroll:0,tts:0,tap:'lr',swipe:1,anim:'none',fs:18,lh:1.8,ls:0,pad:16,gap:2,ind:1,align:'justify',wide:0,font:'sys',theme:'gallery',bright:100,hidemark:1,prog:'both'};
 var RD_CFG={},RD_COLMODE=1,RD_REDUCE=0,RD_VPAD=12,RD_UI_ON=0,RD_DRAW='',RD_READING=0;
 var RD_PARTSZ=26000;
 var VIEW={doc:null,src:null};
@@ -2487,7 +2541,7 @@ var RD_SET_DEF=[
  ['seg','wide','宽屏限制',[[0,'整屏'],[1,'限 720px']]],
  ['seg','font','字体',[['sys','系统'],['hei','黑体'],['song','宋体'],['kai','楷体']]],
  ['grp','外观'],
- ['seg','theme','主题',[['paper','纸白'],['sepia','羊皮'],['green','护眼'],['night','夜间'],['black','纯黑']]],
+ ['seg','theme','主题',[['gallery','画廊'],['paper','纸白'],['sepia','羊皮'],['green','护眼'],['night','夜间'],['black','纯黑']]],
  ['num','bright','亮度',60,100,5],
  ['seg','prog','进度显示',[['both','页码+百分比'],['page','仅页码'],['pct','仅百分比']]],
  ['seg','hidemark','页内标识',[[1,'隐藏'],[0,'显示']]],
@@ -2513,12 +2567,13 @@ function rdCfgLoad(){
   c._v=1;
  }
  RD_CFG=c;
+ if(!(c._v>=2)){if(c.theme==='paper')c.theme='gallery';c._v=2;rdCfgSave();}
  RD_REDUCE=rdReduce();
 }
 function rdCfgSave(){try{lsSet('rd_cfg',jsonStr(RD_CFG));}catch(e){}}
 function rdBodyClass(){
  var c=RD_CFG;var dark=(c.theme==='night'||c.theme==='black');
- document.body.className=(dark?'theme-dark ':'')+'rd-th-'+c.theme+(RD_READING?' reading':'')+((c.hidemark!==undefined&&(c.hidemark*1)===0)?'':' rd-nomark');
+ document.body.className=(dark?'theme-dark ':'')+'rd-th-'+c.theme+(RD_READING?' reading':'')+((c.hidemark!==undefined&&(c.hidemark*1)===0)?'':' rd-nomark')+' lib-'+(typeof LIB_VIEW!=='undefined'?LIB_VIEW:'grid');
 }
 function rdStyle(){
  var c=RD_CFG,ff=RD_FONTS[c.font]||'inherit';
@@ -2943,11 +2998,11 @@ function rdDrawer(w){
  }
 }
 function rdCycleTheme(){
- var order=['paper','sepia','green','night','black'];
+ var order=['gallery','paper','sepia','green','night','black'];
  var i=0;for(var k=0;k<order.length;k++){if(order[k]===RD_CFG.theme)i=k;}
  RD_CFG.theme=order[(i+1)%order.length];
  rdCfgSave();rdApply();
- msg('主题：'+({'paper':'纸白','sepia':'羊皮','green':'护眼','night':'夜间','black':'纯黑'}[RD_CFG.theme]));
+ msg('主题：'+({'gallery':'画廊','paper':'纸白','sepia':'羊皮','green':'护眼','night':'夜间','black':'纯黑'}[RD_CFG.theme]));
 }
 function rdCloseDrawers(){
  RD_DRAW='';
