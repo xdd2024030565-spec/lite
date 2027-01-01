@@ -2526,6 +2526,11 @@ var RD_PARTSZ=26000;
 var VIEW={doc:null,src:null};
 var RD_FONTS={sys:'inherit',hei:'"PingFang SC","Microsoft YaHei",Roboto,sans-serif',song:'"Songti SC","SimSun","Times New Roman",serif',kai:'"Kaiti SC","KaiTi","STKaiti",serif'};
 var RD_SET_DEF=[
+ ['grp','外观'],
+ ['seg','theme','主题',[['gallery','画廊'],['paper','纸白'],['sepia','羊皮'],['green','护眼'],['night','夜间'],['black','纯黑']]],
+ ['num','bright','亮度',60,100,5],
+ ['seg','prog','进度显示',[['both','页码+百分比'],['page','仅页码'],['pct','仅百分比']]],
+ ['seg','hidemark','页内标识',[[1,'隐藏'],[0,'显示']]],
  ['grp','翻页'],
  ['seg','tap','点按屏幕',[['lr','左翻上页·右翻下页'],['all','点任意处下一页'],['off','关闭点按']]],
  ['seg','swipe','滑动翻页',[[1,'开'],[0,'关']]],
@@ -2540,11 +2545,6 @@ var RD_SET_DEF=[
  ['seg','align','对齐',[['justify','两端'],['left','左对齐']]],
  ['seg','wide','宽屏限制',[[0,'整屏'],[1,'限 720px']]],
  ['seg','font','字体',[['sys','系统'],['hei','黑体'],['song','宋体'],['kai','楷体']]],
- ['grp','外观'],
- ['seg','theme','主题',[['gallery','画廊'],['paper','纸白'],['sepia','羊皮'],['green','护眼'],['night','夜间'],['black','纯黑']]],
- ['num','bright','亮度',60,100,5],
- ['seg','prog','进度显示',[['both','页码+百分比'],['page','仅页码'],['pct','仅百分比']]],
- ['seg','hidemark','页内标识',[[1,'隐藏'],[0,'显示']]],
  ['grp','阅读辅助'],
  ['seg','s2t','简体转繁体',[[0,'关'],[1,'开']]],
  ['seg','cols','栏数',[[1,'单栏'],[2,'双栏']]],
